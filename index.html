@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BROKEN STAR // @Thebr0kenst4r — Cyber-Frontier Sonic Lab</title>
+  <meta name="description" content="Official cyber-frontier hub for The Broken Star (@Thebr0kenst4r). Progressive trance, 80s rock, classical strings, and country storytelling grit." />
+
+  <!-- Google Fonts: Orbitron (Telemetry/Headers), Space Grotesk (Body), JetBrains Mono (Coordinates/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05060a',
+            panel: '#0a0d16',
+            panelLight: '#101524',
+            cyanGlow: '#00f0ff',
+            magentaGlow: '#ff2a85',
+            amberStar: '#ffb84d',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================================
+       CUSTOM CYBER-FRONTIER STYLING & ANIMATIONS
+       ============================================================================ */
+    :root {
+      --bg-obsidian: #05060a;
+      --cyan: #00f0ff;
+      --magenta: #ff2a85;
+      --amber: #ffb84d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding-bottom: 108px; /* Space for persistent bottom telemetry deck */
+    }
+
+    /* Subtle Cybernetic Grid Overlay */
+    .cyber-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Sharp Corner Bevel / Chamfer Clips */
+    .chamfer-card {
+      clip-path: polygon(
+        0 12px,
+        12px 0,
+        calc(100% - 12px) 0,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        0 calc(100% - 12px)
+      );
+    }
+
+    .chamfer-btn {
+      clip-path: polygon(
+        8px 0,
+        100% 0,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        0 100%,
+        0 8px
+      );
+    }
+
+    /* Neon Glow Effects */
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.1);
+    }
+    .glow-magenta {
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.25), inset 0 0 12px rgba(255, 42, 133, 0.1);
+    }
+    .text-glow-cyan {
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
+    }
+    .text-glow-magenta {
+      text-shadow: 0 0 14px rgba(255, 42, 133, 0.65);
+    }
+
+    /* Kinetic Scanline Hover Effect */
+    .scanline-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .scanline-box::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 45%;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(0, 240, 255, 0.14),
+        rgba(255, 42, 133, 0.1),
+        transparent
+      );
+      pointer-events: none;
+      transition: top 0.6s ease;
+    }
+    .scanline-box:hover::after {
+      top: 140%;
+    }
+
+    /* Gliding Slide-Out Navigation Drawer */
+    #sideDrawer {
+      transform: translateX(-100%);
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #sideDrawer.open {
+      transform: translateX(0);
+    }
+
+    /* Custom Range Sliders */
+    input[type='range'].telemetry-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type='range'].telemetry-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #00f0ff;
+      box-shadow: 0 0 8px #00f0ff;
+      cursor: pointer;
+    }
+    input[type='range'].telemetry-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      background: #00f0ff;
+      border: none;
+      box-shadow: 0 0 8px #00f0ff;
+      cursor: pointer;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05060a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+
+    /* Glitch Pulse Keyframes */
+    @keyframes pulseBeacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.92); }
+    }
+    .beacon-dot {
+      animation: pulseBeacon 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="cyber-grid selection:bg-cyanGlow selection:text-obsidian">
+
+  <!-- ==========================================================================
+       INTERACTIVE STARFIELD & ORBITAL VECTOR CANVAS BACKGROUND
+       ========================================================================== -->
+  <canvas id="starfieldCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Subtle Radial Horizon Vignette -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_top,rgba(0,240,255,0.08)_0%,transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(255,42,133,0.08)_0%,transparent_50%)]"></div>
+
+  <!-- ==========================================================================
+       TOP TELEMETRY HUD BAR & DRAWER TRIGGER
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-md border-b border-cyanGlow/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- Left: Retractable Side Drawer Trigger + Brand Emblem -->
+      <div class="flex items-center gap-4">
+        <button id="drawerOpenBtn" aria-label="Open Navigation Drawer"
+          class="group flex items-center gap-2.5 px-3.5 py-2 bg-panel border border-cyanGlow/50 hover:border-cyanGlow text-cyanGlow chamfer-btn transition-all duration-200 hover:bg-cyanGlow/10 focus:outline-none">
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h10M4 18h16" />
+          </svg>
+          <span class="font-mono text-xs uppercase tracking-widest hidden sm:inline">NAV // SYS</span>
+        </button>
+
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 border border-magentaGlow/70 bg-panel flex items-center justify-center chamfer-btn group-hover:border-cyanGlow transition-colors">
+            <span class="text-cyanGlow font-display font-black text-sm">★</span>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm sm:text-base tracking-wider text-white group-hover:text-cyanGlow transition-colors">
+              THE BROKEN STAR
+            </div>
+            <div class="font-mono text-[10px] text-cyanGlow/80 tracking-widest uppercase">
+              @THEBR0KENST4R // ORBITAL LAB
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Live Telemetry Coordinates (Desktop) -->
+      <div class="hidden lg:flex items-center gap-6 font-mono text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 bg-emerald-400 beacon-dot inline-block"></span>
+          <span>SIGNAL: <strong class="text-emerald-400">ONLINE</strong></span>
+        </div>
+        <span class="text-slate-600">|</span>
+        <div>SECTOR: <span class="text-cyanGlow">STELLAR FRONTIER</span></div>
+        <span class="text-slate-600">|</span>
+        <div id="utcClock">UTC 00:00:00</div>
+      </div>
+
+      <!-- Right: Quick Actions -->
+      <div class="flex items-center gap-2.5">
+        <button id="topPlayQuickBtn"
+          class="px-3.5 py-2 bg-magentaGlow/15 border border-magentaGlow/60 hover:bg-magentaGlow hover:text-obsidian text-magentaGlow font-mono text-xs uppercase tracking-wider chamfer-btn transition-all flex items-center gap-2">
+          <span id="topPlayIcon">▶</span>
+          <span class="hidden sm:inline">LAUNCH AUDIO</span>
+        </button>
+        <a href="https://ko-fi.com/Thebr0kenst4r" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 bg-cyanGlow text-obsidian font-display font-bold text-xs uppercase tracking-wider chamfer-btn hover:bg-white transition-colors">
+          KO-FI SHOP
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       GLIDING SLIDE-OUT NAVIGATION DRAWER
+       ========================================================================== -->
+  <!-- Backdrop Overlay -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Slide-Out Panel -->
+  <aside id="sideDrawer" class="fixed top-0 left-0 h-full w-80 max-w-[86vw] bg-panel/95 backdrop-blur-xl border-r border-cyanGlow/40 z-50 flex flex-col justify-between p-6 shadow-2xl">
+    <div>
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between pb-5 border-b border-slate-800">
+        <div>
+          <span class="font-mono text-[10px] text-magentaGlow tracking-widest uppercase block">COMMAND NAVIGATION</span>
+          <h2 class="font-display font-bold text-lg text-white tracking-wider">THEBR0KENST4R</h2>
+        </div>
+        <button id="drawerCloseBtn" aria-label="Close Navigation Drawer"
+          class="p-2 border border-slate-700 hover:border-magentaGlow text-slate-300 hover:text-magentaGlow transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="mt-6 space-y-2 font-mono text-sm">
+        <a href="#hero" class="drawer-link flex items-center justify-between px-4 py-3 bg-panelLight/60 border-l-2 border-cyanGlow text-white hover:bg-cyanGlow/10 transition-all">
+          <span>01 // COMMAND BRIDGE</span>
+          <span class="text-cyanGlow text-xs">→</span>
+        </a>
+        <a href="#archive" class="drawer-link flex items-center justify-between px-4 py-3 bg-panelLight/30 border-l-2 border-transparent hover:border-cyanGlow text-slate-300 hover:text-white hover:bg-cyanGlow/10 transition-all">
+          <span>02 // SONIC ARCHIVE</span>
+          <span class="text-slate-500 text-xs">♫</span>
+        </a>
+        <a href="#bulletins" class="drawer-link flex items-center justify-between px-4 py-3 bg-panelLight/30 border-l-2 border-transparent hover:border-magentaGlow text-slate-300 hover:text-white hover:bg-magentaGlow/10 transition-all">
+          <span>03 // LAB BULLETINS</span>
+          <span class="text-magentaGlow text-xs">●</span>
+        </a>
+        <a href="#gallery" class="drawer-link flex items-center justify-between px-4 py-3 bg-panelLight/30 border-l-2 border-transparent hover:border-cyanGlow text-slate-300 hover:text-white hover:bg-cyanGlow/10 transition-all">
+          <span>04 // MEDIA GALLERY</span>
+          <span class="text-slate-500 text-xs">◈</span>
+        </a>
+        <a href="#ai-terminal" class="drawer-link flex items-center justify-between px-4 py-3 bg-panelLight/30 border-l-2 border-transparent hover:border-amberStar text-slate-300 hover:text-white hover:bg-amberStar/10 transition-all">
+          <span>05 // A.E.G.I.S. AI CORE</span>
+          <span class="text-amberStar text-xs">⌘</span>
+        </a>
+        <a href="#comms" class="drawer-link flex items-center justify-between px-4 py-3 bg-panelLight/30 border-l-2 border-transparent hover:border-cyanGlow text-slate-300 hover:text-white hover:bg-cyanGlow/10 transition-all">
+          <span>06 // DIRECT COMMS & HUB</span>
+          <span class="text-slate-500 text-xs">✉</span>
+        </a>
+      </nav>
+
+      <!-- Rule Zero Telemetry Box -->
+      <div class="mt-8 p-4 bg-obsidian/80 border border-cyanGlow/25">
+        <div class="font-mono text-[10px] text-amberStar uppercase tracking-widest mb-1">PRODUCTION BIBLE // RULE ZERO</div>
+        <p class="font-mono text-xs text-slate-300 italic">"Every note must earn its place. Emotion before technology. Science is metaphor."</p>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Socials -->
+    <div class="pt-4 border-t border-slate-800">
+      <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mb-3">EXTERNAL NODES</div>
+      <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+        <a href="https://linktr.ee/Thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-cyanGlow text-center text-cyanGlow transition-colors">LINKTREE</a>
+        <a href="https://ko-fi.com/Thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-magentaGlow text-center text-magentaGlow transition-colors">KO-FI SHOP</a>
+        <a href="https://www.youtube.com/@thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-white text-center text-slate-300 transition-colors">YOUTUBE</a>
+        <a href="https://x.com/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-white text-center text-slate-300 transition-colors">X / TWITTER</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-24 pt-10 pb-16">
+
+    <!-- ========================================================================
+         SECTION 1: HERO / COMMAND BRIDGE
+         ======================================================================== -->
+    <section id="hero" class="relative pt-4 lg:pt-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left 7 Columns: Artist Identity & Manifesto -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-panel border border-cyanGlow/40 font-mono text-xs text-cyanGlow uppercase tracking-widest">
+            <span class="w-2 h-2 bg-cyanGlow beacon-dot"></span>
+            <span>TRANSMISSION ACTIVE // CALIFORNIA FRONTIER LAB</span>
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08]">
+            THE <span class="text-cyanGlow text-glow-cyan">BROKEN</span> <span class="text-magentaGlow text-glow-magenta">STAR</span>
+          </h1>
+
+          <p class="font-mono text-sm sm:text-base text-amberStar tracking-wide">
+            PROGRESSIVE TRANCE // 80s ROCK // CLASSICAL VIOLIN // COUNTRY STORYTELLING GRIT
+          </p>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Welcome to the frontier. I am <strong class="text-white">The Broken Star</strong> (<span class="font-mono text-cyanGlow">@Thebr0kenst4r</span>)—an independent producer, violinist, pianist, and physics-driven storyteller building cinematic space operas where high-velocity trance synths collide with live acoustic strings and raw frontier rock.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button id="heroPlayBtn"
+              class="px-6 py-3.5 bg-cyanGlow text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-widest chamfer-btn hover:bg-white transition-all flex items-center gap-3 glow-cyan">
+              <span>▶ ENGAGE AUDIO DECK</span>
+            </button>
+            <a href="#gallery"
+              class="px-6 py-3.5 bg-panel border border-magentaGlow/70 text-magentaGlow hover:bg-magentaGlow hover:text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-widest chamfer-btn transition-all">
+              EXPLORE MEDIA VAULT
+            </a>
+            <a href="https://linktr.ee/Thebr0kenst4r" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-3.5 bg-panel/70 border border-slate-700 hover:border-amberStar text-slate-300 hover:text-amberStar font-mono text-xs uppercase tracking-widest chamfer-btn transition-all">
+              ALL 17+ LINKS ↗
+            </a>
+          </div>
+
+          <!-- Telemetry Stats Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-xl font-mono">
+            <div>
+              <div class="text-[11px] text-slate-500 uppercase">CORE DISCOGRAPHY</div>
+              <div class="text-lg sm:text-xl font-bold text-white">3 ALBUMS</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 uppercase">AUDIO FORMAT</div>
+              <div class="text-lg sm:text-xl font-bold text-cyanGlow">FLAC // 24-BIT</div>
+            </div>
+            <div>
+              <div class="text-[11px] text-slate-500 uppercase">ACTIVE PROJECT</div>
+              <div class="text-lg sm:text-xl font-bold text-magentaGlow">CONTINUANCE</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: R2 Avatar / Visual HUD Card -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-panel border border-cyanGlow/40 p-4 chamfer-card glow-cyan scanline-box">
+            <!-- Top Card Telemetry -->
+            <div class="flex items-center justify-between font-mono text-[11px] text-slate-400 pb-3 mb-3 border-b border-slate-800">
+              <span>ID: #BR0KEN-ST4R-01</span>
+              <span class="text-cyanGlow">R2-STORAGE // READY</span>
+            </div>
+
+            <!-- Avatar / Featured Visual Frame -->
+            <div class="relative aspect-square w-full bg-obsidian border border-slate-800 overflow-hidden flex items-center justify-center">
+              <img id="heroAvatarImg"
+                src="https://placehold.co/800x800/070a14/00f0ff?text=THE+BROKEN+STAR%0A%40Thebr0kenst4r"
+                alt="The Broken Star Cyber-Frontier Artwork"
+                class="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
+                onerror="this.src='https://placehold.co/800x800/070a14/00f0ff?text=THE+BROKEN+STAR'" />
+              
+              <!-- Overlay HUD Reticle -->
+              <div class="absolute inset-0 pointer-events-none border border-cyanGlow/20 m-3 flex flex-col justify-between p-3">
+                <div class="flex justify-between font-mono text-[10px] text-cyanGlow/80">
+                  <span>[REC ● TELEMETRY]</span>
+                  <span>LAGRANGE PT. 01</span>
+                </div>
+                <div class="bg-obsidian/80 backdrop-blur-md border border-magentaGlow/40 p-3">
+                  <div class="font-mono text-[10px] text-magentaGlow uppercase">FEATURED SPACE OPERA</div>
+                  <div class="font-display font-bold text-sm text-white">STELLAR FRONTIER (12-TRACK EPIC)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Album Discography Pills -->
+            <div class="mt-4 grid grid-cols-3 gap-2 font-mono text-[11px] text-center">
+              <div class="py-2 px-1 bg-obsidian border border-cyanGlow/30 text-cyanGlow">STELLAR FRONTIER</div>
+              <div class="py-2 px-1 bg-obsidian border border-magentaGlow/30 text-magentaGlow">AURORA</div>
+              <div class="py-2 px-1 bg-obsidian border border-amberStar/30 text-amberStar">CONTINUANCE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 2: SONIC ARCHIVE (INTERACTIVE TRACKLIST LAUNCHER)
+         ======================================================================== -->
+    <section id="archive" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs text-cyanGlow uppercase tracking-widest">02 // DIRECT AUDIO TELEMETRY</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">SONIC ARCHIVE & TRACK DECK</h2>
+        </div>
+        <p class="font-mono text-xs text-slate-400 max-w-md">
+          Click any transmission below to load it into the persistent telemetry player. Supports direct Cloudflare R2 lossless/MP3 streaming with built-in synth preview synthesis.
+        </p>
+      </div>
+
+      <!-- Track List Grid -->
+      <div id="trackListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically via JS from R2_CONFIG.tracks -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 3: LIVE LAB BULLETINS & VIEWER NOTIFICATIONS
+         ======================================================================== -->
+    <section id="bulletins" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs text-magentaGlow uppercase tracking-widest">03 // VIEWER BROADCAST FEED</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">LAB BULLETINS & UPDATES</h2>
+        </div>
+
+        <!-- Creator Mode Button to Post Live Updates -->
+        <button id="togglePostModalBtn"
+          class="self-start sm:self-auto px-4 py-2.5 bg-panel border border-magentaGlow/70 hover:bg-magentaGlow hover:text-obsidian text-magentaGlow font-mono text-xs uppercase tracking-wider chamfer-btn transition-all flex items-center gap-2">
+          <span>+ POST STUDIO UPDATE</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Creator Post Composer -->
+      <div id="bulletinComposer" class="hidden bg-panel border border-magentaGlow/50 p-6 chamfer-card glow-magenta">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-bold text-sm text-magentaGlow uppercase tracking-wider">NEW VIEWER TRANSMISSION</h3>
+          <button id="closeComposerBtn" class="font-mono text-xs text-slate-400 hover:text-white">[CANCEL ✕]</button>
+        </div>
+        <form id="bulletinForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-xs text-slate-400 mb-1">HEADLINE</label>
+              <input type="text" id="postTitleInput" required placeholder="e.g., Continuance Track 07 Mix Finalized!"
+                class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-white text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block font-mono text-xs text-slate-400 mb-1">SIGNAL TAG</label>
+              <select id="postTagInput"
+                class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-cyanGlow font-mono text-xs outline-none">
+                <option value="RELEASE">RELEASE // DROP</option>
+                <option value="LAB LOG">LAB LOG // WIP</option>
+                <option value="TRANSMISSION">TRANSMISSION // NEWS</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-mono text-xs text-slate-400 mb-1">MESSAGE TO VIEWERS</label>
+            <textarea id="postBodyInput" rows="3" required placeholder="Share studio progress, R2 drops, or YouTube visualizer alerts..."
+              class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-white text-sm outline-none"></textarea>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] text-slate-500">Saves locally in browser & updates feed immediately.</span>
+            <button type="submit"
+              class="px-5 py-2.5 bg-magentaGlow text-obsidian font-display font-bold text-xs uppercase tracking-wider chamfer-btn hover:bg-white transition-colors">
+              BROADCAST UPDATE
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Bulletins Feed Grid -->
+      <div id="bulletinsFeed" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 4: FILTERABLE MULTIMEDIA GALLERY (MUSIC / VIDEOS / VISUALS)
+         ======================================================================== -->
+    <section id="gallery" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs text-cyanGlow uppercase tracking-widest">04 // R2 & YOUTUBE VISUAL VAULT</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">MULTIMEDIA GALLERY</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button data-filter="all" class="gallery-filter-btn active px-4 py-2 bg-cyanGlow text-obsidian font-bold chamfer-btn transition-all">
+            ALL ASSETS
+          </button>
+          <button data-filter="music" class="gallery-filter-btn px-4 py-2 bg-panel border border-slate-700 text-slate-300 hover:border-cyanGlow chamfer-btn transition-all">
+            MUSIC & ALBUMS
+          </button>
+          <button data-filter="video" class="gallery-filter-btn px-4 py-2 bg-panel border border-slate-700 text-slate-300 hover:border-magentaGlow chamfer-btn transition-all">
+            VISUALIZERS
+          </button>
+          <button data-filter="visual" class="gallery-filter-btn px-4 py-2 bg-panel border border-slate-700 text-slate-300 hover:border-amberStar chamfer-btn transition-all">
+            R2 ARTWORK
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Cards Grid -->
+      <div id="mediaGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 5: EMBEDDED AI CO-PILOT TERMINAL
+         ======================================================================== -->
+    <section id="ai-terminal" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs text-amberStar uppercase tracking-widest">05 // NEURAL INTERFACE MODULE</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">A.E.G.I.S. // BROKEN STAR AI TERMINAL</h2>
+        </div>
+
+        <!-- Mode Switcher: Interactive Built-in Terminal vs Custom AI Embed -->
+        <div class="flex gap-2 font-mono text-xs">
+          <button id="tabBuiltInAi" class="px-4 py-2 bg-amberStar text-obsidian font-bold chamfer-btn transition-all">
+            STUDIO AI CONSOLE
+          </button>
+          <button id="tabCustomEmbed" class="px-4 py-2 bg-panel border border-slate-700 text-slate-300 hover:border-amberStar chamfer-btn transition-all">
+            EXTERNAL AI EMBED SLOT
+          </button>
+        </div>
+      </div>
+
+      <!-- Terminal Container -->
+      <div class="bg-panel border border-amberStar/40 chamfer-card overflow-hidden shadow-2xl">
+        <!-- Terminal Top Window Bar -->
+        <div class="bg-obsidian px-4 py-3 border-b border-slate-800 flex items-center justify-between font-mono text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-magentaGlow inline-block"></span>
+            <span class="w-2.5 h-2.5 bg-amberStar inline-block"></span>
+            <span class="w-2.5 h-2.5 bg-cyanGlow inline-block"></span>
+            <span class="ml-2 text-slate-400">SYS://A.E.G.I.S.-V4.2 — THEBR0KENST4R</span>
+          </div>
+          <span class="text-amberStar text-[11px]">READY FOR QUERY</span>
+        </div>
+
+        <!-- VIEW A: Built-in Interactive Broken Star AI Terminal -->
+        <div id="builtInAiView" class="p-5 sm:p-6 space-y-4">
+          <div id="aiChatLog" class="h-72 overflow-y-auto space-y-3 p-4 bg-obsidian/90 border border-slate-800 font-mono text-xs sm:text-sm">
+            <div class="text-cyanGlow">
+              <span class="text-amberStar">[A.E.G.I.S. CORE]:</span> Telemetry link established. Welcome to The Broken Star's orbital studio terminal. Ask me about <span class="text-white">Stellar Frontier</span>, <span class="text-white">Aurora</span>, <span class="text-white">Continuance</span>, physics inspirations, or how to support the lab.
+            </div>
+          </div>
+
+          <!-- Quick Prompt Chips -->
+          <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+            <button type="button" class="ai-quick-prompt px-3 py-1.5 bg-obsidian border border-cyanGlow/30 hover:border-cyanGlow text-cyanGlow transition-colors" data-prompt="Tell me about Stellar Frontier">
+              &gt; Stellar Frontier Lore
+            </button>
+            <button type="button" class="ai-quick-prompt px-3 py-1.5 bg-obsidian border border-magentaGlow/30 hover:border-magentaGlow text-magentaGlow transition-colors" data-prompt="What is your music genre style?">
+              &gt; Genre Fusion Style
+            </button>
+            <button type="button" class="ai-quick-prompt px-3 py-1.5 bg-obsidian border border-amberStar/30 hover:border-amberStar text-amberStar transition-colors" data-prompt="Tell me about Continuance and Aurora">
+              &gt; Aurora &amp; Continuance
+            </button>
+            <button type="button" class="ai-quick-prompt px-3 py-1.5 bg-obsidian border border-slate-700 hover:border-white text-slate-300 transition-colors" data-prompt="Where can I buy lossless FLAC albums?">
+              &gt; Lossless FLAC Shop
+            </button>
+          </div>
+
+          <!-- Input Bar -->
+          <form id="aiChatForm" class="flex gap-2">
+            <input type="text" id="aiUserInput" placeholder="Enter transmission query (e.g. 'What inspired Escape Velocity?')..."
+              class="flex-1 px-4 py-3 bg-obsidian border border-slate-700 focus:border-amberStar text-white font-mono text-xs sm:text-sm outline-none" />
+            <button type="submit"
+              class="px-5 py-3 bg-amberStar text-obsidian font-display font-bold text-xs uppercase tracking-wider chamfer-btn hover:bg-white transition-colors">
+              SEND
+            </button>
+          </form>
+        </div>
+
+        <!-- VIEW B: Custom External AI Embed Slot (Iframe / Widget Ready) -->
+        <div id="customEmbedView" class="hidden p-6">
+          <div id="aiIframeWrapper" class="w-full min-h-[380px] bg-obsidian border border-dashed border-amberStar/50 flex flex-col items-center justify-center p-6 text-center">
+            <!-- Dynamically replaced if R2_CONFIG.aiEmbedUrl is provided -->
+            <div class="w-12 h-12 border border-amberStar text-amberStar flex items-center justify-center font-display font-bold text-xl mb-3">
+              AI
+            </div>
+            <h3 class="font-display font-bold text-base text-white uppercase tracking-wider">EXTERNAL AI WIDGET DOCKING BAY</h3>
+            <p class="font-mono text-xs text-slate-400 max-w-lg mt-2 leading-relaxed">
+              Ready for your custom AI chatbot iframe (Chatbase, Botpress, HuggingFace Space, Poe, or custom Cloudflare Worker AI UI). Paste your embed URL into <code class="text-cyanGlow">R2_CONFIG.aiEmbedUrl</code> in the script section to mount it live here.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SECTION 6: DIRECT COMMS (CONTACT FORM) & MASTER LINK MATRIX
+         ======================================================================== -->
+    <section id="comms" class="space-y-8">
+      <div class="border-b border-slate-800 pb-4">
+        <span class="font-mono text-xs text-cyanGlow uppercase tracking-widest">06 // SUBSPACE TRANSMISSION & ECOSYSTEM</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">DIRECT COMMS & OFFICIAL NODES</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left 6 Cols: Contact Transmission Form -->
+        <div class="lg:col-span-6 bg-panel border border-cyanGlow/35 p-6 sm:p-8 chamfer-card">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">SEND DIRECT TRANSMISSION</h3>
+              <p class="font-mono text-xs text-slate-400 mt-1">Collaborations, sync licensing, open verses, or frontier feedback.</p>
+            </div>
+            <span class="font-mono text-xs text-cyanGlow border border-cyanGlow/40 px-2.5 py-1">ENCRYPTED</span>
+          </div>
+
+          <form id="contactCommsForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-xs text-slate-400 mb-1.5">CALLSIGN / NAME *</label>
+                <input type="text" name="name" required placeholder="Commander / Listener Name"
+                  class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-white text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs text-slate-400 mb-1.5">RETURN FREQUENCY (EMAIL) *</label>
+                <input type="email" name="email" required placeholder="you@domain.com"
+                  class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-white text-sm outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs text-slate-400 mb-1.5">TRANSMISSION VECTOR</label>
+              <select name="subject"
+                class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-cyanGlow font-mono text-xs outline-none">
+                <option value="Collaboration / Open Verse">COLLABORATION // OPEN VERSE</option>
+                <option value="Sync / Game Soundtrack">SYNC LICENSING // GAME SOUNDTRACK</option>
+                <option value="Fan Message">FRONTIER LISTENER MESSAGE</option>
+                <option value="Press / Feature">PRESS // CURATOR FEATURE</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs text-slate-400 mb-1.5">PAYLOAD MESSAGE *</label>
+              <textarea name="message" rows="4" required placeholder="Write your message to The Broken Star..."
+                class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-white text-sm outline-none"></textarea>
+            </div>
+
+            <button type="submit" id="contactSubmitBtn"
+              class="w-full py-3.5 bg-cyanGlow text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-widest chamfer-btn hover:bg-white transition-all glow-cyan">
+              TRANSMIT SIGNAL →
+            </button>
+
+            <!-- Custom Inline Status Banner (No alert()) -->
+            <div id="contactStatusMsg" class="hidden p-3.5 bg-emerald-950/70 border border-emerald-400 text-emerald-300 font-mono text-xs">
+              ✓ TRANSMISSION RECEIVED. Your signal has been logged for @Thebr0kenst4r.
+            </div>
+          </form>
+        </div>
+
+        <!-- Right 6 Cols: Official Ecosystem & Storefront Hub -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- Storefronts Highlight -->
+          <div class="bg-panel border border-magentaGlow/40 p-6 chamfer-card">
+            <div class="font-mono text-xs text-magentaGlow uppercase tracking-widest mb-2">LOSSLESS CATALOG & DIRECT SUPPORT</div>
+            <h3 class="font-display font-bold text-lg text-white mb-4">OWN THE MASTERS (FLAC + 320KBPS MP3)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+              <a href="https://ko-fi.com/Thebr0kenst4r" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 bg-obsidian border border-magentaGlow/60 hover:bg-magentaGlow hover:text-obsidian text-white transition-all text-center font-bold">
+                ☕ KO-FI SHOP
+              </a>
+              <a href="https://www.patreon.com/c/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 bg-obsidian border border-amberStar/60 hover:bg-amberStar hover:text-obsidian text-white transition-all text-center font-bold">
+                ★ PATREON CREW
+              </a>
+              <a href="https://linktr.ee/Thebr0kenst4r" target="_blank" rel="noopener noreferrer"
+                class="p-3.5 bg-obsidian border border-cyanGlow/60 hover:bg-cyanGlow hover:text-obsidian text-white transition-all text-center font-bold">
+                🌐 LINKTREE HUB
+              </a>
+            </div>
+          </div>
+
+          <!-- Streaming & Social Matrix -->
+          <div class="bg-panel border border-slate-800 p-6 chamfer-card">
+            <div class="font-mono text-xs text-cyanGlow uppercase tracking-widest mb-3">STREAMING & SOCIAL FREQUENCIES</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 font-mono text-xs">
+              <a href="https://open.spotify.com/artist/34urlX6b7aSCfZZXEQLPv8" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-emerald-400 text-slate-300 hover:text-emerald-400 transition-colors">SPOTIFY ↗</a>
+              <a href="https://music.apple.com/us/artist/the-broken-star/6807381963" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-pink-400 text-slate-300 hover:text-pink-400 transition-colors">APPLE MUSIC ↗</a>
+              <a href="https://www.youtube.com/@thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-red-500 text-slate-300 hover:text-red-400 transition-colors">YOUTUBE ↗</a>
+              <a href="https://audius.co/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-purple-400 text-slate-300 hover:text-purple-400 transition-colors">AUDIUS ↗</a>
+              <a href="https://soundcloud.com/thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-orange-400 text-slate-300 hover:text-orange-400 transition-colors">SOUNDCLOUD ↗</a>
+              <a href="https://www.amazon.com/music/player/artists/B0HHFV93XL/the-broken-star" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-cyanGlow text-slate-300 hover:text-cyanGlow transition-colors">AMAZON MUSIC ↗</a>
+              <a href="https://x.com/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-white text-slate-300 hover:text-white transition-colors">X (TWITTER) ↗</a>
+              <a href="https://www.instagram.com/thebr0kenst4r/" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-magentaGlow text-slate-300 hover:text-magentaGlow transition-colors">INSTAGRAM ↗</a>
+              <a href="https://www.tiktok.com/@thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-cyanGlow text-slate-300 hover:text-cyanGlow transition-colors">TIKTOK ↗</a>
+              <a href="https://m.facebook.com/TheBr0kenSt4r/" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-blue-400 text-slate-300 hover:text-blue-400 transition-colors">FACEBOOK ↗</a>
+              <a href="https://slaps.com/TheBrokenStar" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-amberStar text-slate-300 hover:text-amberStar transition-colors">SLAPS ↗</a>
+              <a href="https://github.com/thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-white text-slate-300 hover:text-white transition-colors">GITHUB ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       PERSISTENT FLOATING TELEMETRY AUDIO DECK (BOTTOM BAR)
+       ========================================================================== -->
+  <div id="audioDeck" class="fixed bottom-0 left-0 right-0 z-40 bg-obsidian/95 backdrop-blur-xl border-t border-cyanGlow/40 shadow-[0_-8px_30px_rgba(0,0,0,0.85)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3">
+      
+      <!-- Track Info + Visualizer -->
+      <div class="flex items-center gap-3 w-full md:w-1/3">
+        <div class="w-11 h-11 bg-panel border border-cyanGlow/50 flex-shrink-0 overflow-hidden relative">
+          <img id="deckCoverImg" src="https://placehold.co/120x120/0a0d16/00f0ff?text=TBS" alt="Track Art" class="w-full h-full object-cover" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span id="audioModeBadge" class="px-1.5 py-0.5 bg-cyanGlow/15 border border-cyanGlow/40 font-mono text-[9px] text-cyanGlow uppercase">SYNTH PREVIEW</span>
+            <span id="deckAlbumLabel" class="font-mono text-[10px] text-slate-400 truncate">STELLAR FRONTIER</span>
+          </div>
+          <div id="deckTrackTitle" class="font-display font-bold text-xs sm:text-sm text-white truncate mt-0.5">
+            01. Shifting Constellations (The Neon Void)
+          </div>
+        </div>
+        <!-- Mini Live Waveform Canvas -->
+        <canvas id="visualizerCanvas" class="w-20 h-9 hidden sm:block bg-panel/60 border border-slate-800"></canvas>
+      </div>
+
+      <!-- Transport Controls & Progress Scrubber -->
+      <div class="flex flex-col items-center w-full md:w-1/3">
+        <div class="flex items-center gap-4">
+          <button id="prevTrackBtn" aria-label="Previous Track" class="text-slate-400 hover:text-cyanGlow transition-colors font-mono text-sm px-2 py-1">
+            |◀
+          </button>
+          <button id="playPauseBtn" aria-label="Play or Pause"
+            class="w-9 h-9 bg-cyanGlow text-obsidian font-bold flex items-center justify-center chamfer-btn hover:bg-white transition-all glow-cyan">
+            ▶
+          </button>
+          <button id="nextTrackBtn" aria-label="Next Track" class="text-slate-400 hover:text-cyanGlow transition-colors font-mono text-sm px-2 py-1">
+            ▶|
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full max-w-md mt-1.5 font-mono text-[10px] text-slate-400">
+          <span id="currentTimeLabel">0:00</span>
+          <input type="range" id="seekSlider" min="0" max="100" value="0" class="telemetry-slider flex-1" />
+          <span id="durationLabel">3:42</span>
+        </div>
+      </div>
+
+      <!-- Volume & Playlist Quick Selector -->
+      <div class="hidden md:flex items-center justify-end gap-3 w-1/3 font-mono text-xs">
+        <span class="text-cyanGlow text-[11px]">VOL</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.75" class="telemetry-slider w-24" />
+        <select id="deckTrackSelect" aria-label="Select Track"
+          class="bg-panel border border-slate-700 text-slate-200 text-[11px] px-2.5 py-1.5 max-w-[170px] outline-none focus:border-cyanGlow">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hidden HTML5 Audio Element for R2 MP3/FLAC Streams -->
+  <audio id="r2AudioElement" crossorigin="anonymous" preload="metadata"></audio>
+
+  <!-- ==========================================================================
+       VIDEO LIGHTBOX MODAL FOR YOUTUBE VISUALIZERS
+       ========================================================================== -->
+  <div id="videoModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-panel border border-cyanGlow/50 w-full max-w-4xl chamfer-card overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3 bg-obsidian border-b border-slate-800">
+        <span id="videoModalTitle" class="font-display font-bold text-sm text-white">OFFICIAL VISUALIZER</span>
+        <button id="closeVideoModalBtn" class="font-mono text-xs text-magentaGlow hover:text-white px-2 py-1">[CLOSE ✕]</button>
+      </div>
+      <div class="aspect-video w-full bg-black">
+        <iframe id="videoModalIframe" class="w-full h-full" src="" title="The Broken Star Visualizer" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: R2 CONFIG, STARFIELD, AUDIO ENGINE, GALLERY & AI TERMINAL
+       ========================================================================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. CLOUDFLARE R2 & EXTERNAL INTEGRATION CONFIGURATION
+     * Replace the empty `r2AudioUrl` or image URLs below with your public R2 bucket
+     * links (e.g., "https://pub-xxxxxxxx.r2.dev/audio/shifting-constellations.mp3").
+     * When `r2AudioUrl` is empty, the built-in Web Audio API Sci-Fi Synth Engine
+     * automatically generates a live ambient trance preview so the deck always works!
+     * ============================================================================
+     */
+    const R2_CONFIG = {
+      // Optional: Paste your R2 hero avatar image URL here
+      heroAvatarUrl: "",
+
+      // Optional: Paste your Formspree or Web3Forms endpoint URL for the contact form
+      // Example: "https://formspree.io/f/your_form_id"
+      contactFormEndpoint: "",
+
+      // Optional: Paste your external AI Chatbot iframe URL (Chatbase, Botpress, Poe, etc.)
+      aiEmbedUrl: "",
+
+      // Master Audio Catalog (Swap in your R2 .mp3 / .flac links in `r2AudioUrl`)
+      tracks: [
+        {
+          id: "track-1",
+          title: "Shifting Constellations (The Neon Void)",
+          album: "Stellar Frontier // Track 02",
+          bpm: 136,
+          durationText: "4:18",
+          genre: "Symphonic Synthwave / Trance",
+          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
+          coverUrl: "https://placehold.co/400x400/070b19/00f0ff?text=SHIFTING%0ACONSTELLATIONS",
+          synthNote: 220.0, // A3 root frequency for built-in preview
+        },
+        {
+          id: "track-2",
+          title: "Tokyo Odyssey",
+          album: "Single // Cyber-Frontier",
+          bpm: 138,
+          durationText: "4:45",
+          genre: "80s Rock / Vocal Trance / Koto",
+          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
+          coverUrl: "https://placehold.co/400x400/140718/ff2a85?text=TOKYO%0AODYSSEY",
+          synthNote: 246.94, // B3
+        },
+        {
+          id: "track-3",
+          title: "The Ones Who Stay",
+          album: "Continuance // Track 07",
+          bpm: 134,
+          durationText: "4:12",
+          genre: "Progressive Trance / Classical Violin",
+          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
+          coverUrl: "https://placehold.co/400x400/161007/ffb84d?text=THE+ONES%0AWHO+STAY",
+          synthNote: 196.0, // G3
+        },
+        {
+          id: "track-4",
+          title: "Escape Velocity",
+          album: "Stellar Frontier // Track 01",
+          bpm: 140,
+          durationText: "4:30",
+          genre: "Country-Pop Violin / Space Opera",
+          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
+          coverUrl: "https://placehold.co/400x400/071318/00f0ff?text=ESCAPE%0AVELOCITY",
+          synthNote: 164.81, // E3
+        },
+        {
+          id: "track-5",
+          title: "Solar Prominence",
+          album: "Stellar Frontier // Track 07",
+          bpm: 142,
+          durationText: "3:58",
+          genre: "Hard Rock Guitar / High-Octane Trance",
+          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
+          coverUrl: "https://placehold.co/400x400/1a0812/ff2a85?text=SOLAR%0APROMINENCE",
+          synthNote: 261.63, // C4
+        },
+      ],
+
+      // Multimedia Gallery Items (Supports R2 images, Audio launchers, and YouTube embeds)
+      galleryItems: [
+        {
+          id: "gal-1",
+          type: "music",
+          tag: "ALBUM // 12-TRACK EPIC",
+          title: "Stellar Frontier (Full Space Opera)",
+          subtitle: "4 Cinematic Phases from Escape Velocity to Cosmic Dawn.",
+          imageUrl: "https://placehold.co/600x400/070d1c/00f0ff?text=STELLAR+FRONTIER%0A12-TRACK+EPIC",
+          actionLabel: "PLAY TRACK 02",
+          trackIndex: 0,
+        },
+        {
+          id: "gal-2",
+          type: "video",
+          tag: "YOUTUBE // 4-PART SERIES",
+          title: "Shifting Constellations — Official Visualizer",
+          subtitle: "Deep-space coordinate grids, neon jade arrays, and symphonic synthwave.",
+          imageUrl: "https://placehold.co/600x400/16081a/ff2a85?text=SHIFTING+CONSTELLATIONS%0AVISUALIZER",
+          actionLabel: "OPEN CHANNEL / WATCH",
+          youtubeEmbedUrl: "", // Optional: Paste "https://www.youtube.com/embed/VIDEO_ID"
+          externalUrl: "https://www.youtube.com/@thebr0kenst4r",
+        },
+        {
+          id: "gal-3",
+          type: "music",
+          tag: "UPCOMING // IN THE LAB",
+          title: "Continuance — Track 07: The Ones Who Stay",
+          subtitle: "Emotive classical strings layered over driving progressive trance supersaws.",
+          imageUrl: "https://placehold.co/600x400/191206/ffb84d?text=CONTINUANCE%0ATHE+ONES+WHO+STAY",
+          actionLabel: "PREVIEW SIGNAL",
+          trackIndex: 2,
+        },
+        {
+          id: "gal-4",
+          type: "visual",
+          tag: "R2 VISUAL // CONCEPT ART",
+          title: "Aurora — Signal Awakening Telemetry",
+          subtitle: "High-res 3000x3000 concept artwork from the Aurora expedition.",
+          imageUrl: "https://placehold.co/600x400/06161a/00f0ff?text=AURORA%0ACONCEPT+ARTWORK",
+          actionLabel: "VIEW ON KO-FI SHOP",
+          externalUrl: "https://ko-fi.com/Thebr0kenst4r",
+        },
+        {
+          id: "gal-5",
+          type: "music",
+          tag: "FAN FAVORITE // FUSION",
+          title: "Tokyo Odyssey",
+          subtitle: "80s rock guitars colliding with vocal trance and traditional Asian instrumentation.",
+          imageUrl: "https://placehold.co/600x400/170716/ff2a85?text=TOKYO+ODYSSEY%0ACYBER+FUSION",
+          actionLabel: "LAUNCH TRACK",
+          trackIndex: 1,
+        },
+        {
+          id: "gal-6",
+          type: "video",
+          tag: "YOUTUBE // SONIC LAB",
+          title: "The Broken Star — Official Artist Channel",
+          subtitle: "Full audio wave visualizers, Shorts previews, and behind-the-scenes studio logs.",
+          imageUrl: "https://placehold.co/600x400/0b0f1d/ffb84d?text=%40THEBR0KENST4R%0AYOUTUBE+CHANNEL",
+          actionLabel: "VISIT YOUTUBE ↗",
+          externalUrl: "https://www.youtube.com/@thebr0kenst4r",
+        },
+      ],
+    };
+
+    // Apply R2 Hero Avatar & External AI Iframe if configured
+    if (R2_CONFIG.heroAvatarUrl) {
+      document.getElementById("heroAvatarImg").src = R2_CONFIG.heroAvatarUrl;
+    }
+    if (R2_CONFIG.aiEmbedUrl) {
+      document.getElementById("aiIframeWrapper").innerHTML = `
+        <iframe src="${R2_CONFIG.aiEmbedUrl}" class="w-full h-[440px] border-0" title="External AI Co-Pilot" allow="microphone; clipboard-write"></iframe>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 2. LIVE UTC TELEMETRY CLOCK & GLIDING SIDE DRAWER
+     * ============================================================================
+     */
+    function updateUtcClock() {
+      const now = new Date();
+      const iso = now.toISOString().substring(11, 19);
+      const clockEl = document.getElementById("utcClock");
+      if (clockEl) clockEl.textContent = `UTC ${iso}`;
+    }
+    setInterval(updateUtcClock, 1000);
+    updateUtcClock();
+
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerOpenBtn = document.getElementById("drawerOpenBtn");
+    const drawerCloseBtn = document.getElementById("drawerCloseBtn");
+
+    function openDrawer() {
+      sideDrawer.classList.add("open");
+      drawerBackdrop.classList.remove("hidden");
+      requestAnimationFrame(() => drawerBackdrop.classList.remove("opacity-0"));
+    }
+
+    function closeDrawer() {
+      sideDrawer.classList.remove("open");
+      drawerBackdrop.classList.add("opacity-0");
+      setTimeout(() => drawerBackdrop.classList.add("hidden"), 300);
+    }
+
+    drawerOpenBtn.addEventListener("click", openDrawer);
+    drawerCloseBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    document.querySelectorAll(".drawer-link").forEach((link) => {
+      link.addEventListener("click", closeDrawer);
+    });
+
+    /**
+     * ============================================================================
+     * 3. INTERACTIVE STARFIELD & ORBITAL PARALLAX CANVAS
+     * ============================================================================
+     */
+    const starCanvas = document.getElementById("starfieldCanvas");
+    const starCtx = starCanvas.getContext("2d");
+    let stars = [];
+    let mouseX = 0;
+    let mouseY = 0;
+
+    function resizeStarCanvas() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      initStars();
+    }
+
+    function initStars() {
+      const count = Math.min(160, Math.floor((starCanvas.width * starCanvas.height) / 9500));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        size: Math.random() * 1.8 + 0.4,
+        speed: Math.random() * 0.28 + 0.06,
+        alpha: Math.random() * 0.75 + 0.2,
+        hue: Math.random() > 0.8 ? "#00f0ff" : Math.random() > 0.85 ? "#ff2a85" : "#ffffff",
+      }));
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 18;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 18;
+    });
+
+    window.addEventListener("resize", resizeStarCanvas);
+    resizeStarCanvas();
+
+    let orbitalAngle = 0;
+    function animateStarfield() {
+      starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+
+      // Subtle Orbital Trajectory Arc in top-right
+      orbitalAngle += 0.0015;
+      const cx = starCanvas.width * 0.82 + mouseX * 0.6;
+      const cy = starCanvas.height * 0.22 + mouseY * 0.6;
+      starCtx.save();
+      starCtx.strokeStyle = "rgba(0, 240, 255, 0.08)";
+      starCtx.lineWidth = 1;
+      starCtx.beginPath();
+      starCtx.arc(cx, cy, 220, 0, Math.PI * 2);
+      starCtx.stroke();
+
+      starCtx.strokeStyle = "rgba(255, 42, 133, 0.07)";
+      starCtx.beginPath();
+      starCtx.arc(cx, cy, 310, orbitalAngle, orbitalAngle + Math.PI * 1.15);
+      starCtx.stroke();
+      starCtx.restore();
+
+      // Render Parallax Stars
+      for (const s of stars) {
+        s.y -= s.speed;
+        if (s.y < 0) {
+          s.y = starCanvas.height;
+          s.x = Math.random() * starCanvas.width;
+        }
+        const drawX = s.x + mouseX * s.speed * 2.2;
+        const drawY = s.y + mouseY * s.speed * 2.2;
+
+        starCtx.fillStyle = s.hue;
+        starCtx.globalAlpha = s.alpha;
+        starCtx.fillRect(drawX, drawY, s.size, s.size);
+      }
+      starCtx.globalAlpha = 1;
+
+      requestAnimationFrame(animateStarfield);
+    }
+    animateStarfield();
+
+    /**
+     * ============================================================================
+     * 4. PERSISTENT AUDIO DECK (R2 STREAMING + WEB AUDIO SYNTH PREVIEW FALLBACK)
+     * ============================================================================
+     */
+    const r2Audio = document.getElementById("r2AudioElement");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const prevTrackBtn = document.getElementById("prevTrackBtn");
+    const nextTrackBtn = document.getElementById("nextTrackBtn");
+    const seekSlider = document.getElementById("seekSlider");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const durationLabel = document.getElementById("durationLabel");
+    const deckTrackTitle = document.getElementById("deckTrackTitle");
+    const deckAlbumLabel = document.getElementById("deckAlbumLabel");
+    const deckCoverImg = document.getElementById("deckCoverImg");
+    const deckTrackSelect = document.getElementById("deckTrackSelect");
+    const audioModeBadge = document.getElementById("audioModeBadge");
+    const topPlayIcon = document.getElementById("topPlayIcon");
+
+    let currentTrackIndex = 0;
+    let isPlaying = false;
+    let usingSynthFallback = false;
+
+    // Web Audio API Ambient Sci-Fi Synth Engine (runs when R2 URL is not yet set)
+    let audioCtx = null;
+    let synthInterval = null;
+    let synthStep = 0;
+    let synthProgressSec = 0;
+    let synthProgressTimer = null;
+    let masterGain = null;
+
+    function startSynthPreview(rootFreq) {
+      stopSynthPreview();
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = parseFloat(volumeSlider.value) * 0.22;
+      masterGain.connect(audioCtx.destination);
+
+      // Arpeggiator ratios (Minor cosmic trance progression)
+      const ratios = [1, 1.2, 1.5, 1.8, 2.0, 1.5, 1.2, 1.0];
+      synthStep = 0;
+
+      const triggerPulse = () => {
+        if (!isPlaying || !usingSynthFallback) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const env = audioCtx.createGain();
+
+        osc.type = synthStep % 4 === 0 ? "sawtooth" : "triangle";
+        const freq = rootFreq * ratios[synthStep % ratios.length];
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(600 + (synthStep % 8) * 260, now);
+        filter.Q.value = 4;
+
+        env.gain.setValueAtTime(0.001, now);
+        env.gain.exponentialRampToValueAtTime(0.35, now + 0.03);
+        env.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 0.26);
+        synthStep++;
+      };
+
+      triggerPulse();
+      synthInterval = setInterval(triggerPulse, 220);
+
+      // Simulate progress bar movement during synth preview
+      synthProgressTimer = setInterval(() => {
+        if (!isPlaying || !usingSynthFallback) return;
+        synthProgressSec = (synthProgressSec + 1) % 180;
+        seekSlider.value = Math.floor((synthProgressSec / 180) * 100);
+        const mins = Math.floor(synthProgressSec / 60);
+        const secs = String(synthProgressSec % 60).padStart(2, "0");
+        currentTimeLabel.textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function stopSynthPreview() {
+      if (synthInterval) clearInterval(synthInterval);
+      if (synthProgressTimer) clearInterval(synthProgressTimer);
+      synthInterval = null;
+      synthProgressTimer = null;
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      currentTrackIndex = (index + R2_CONFIG.tracks.length) % R2_CONFIG.tracks.length;
+      const track = R2_CONFIG.tracks[currentTrackIndex];
+
+      deckTrackTitle.textContent = `0${currentTrackIndex + 1}. ${track.title}`;
+      deckAlbumLabel.textContent = `${track.album} • ${track.bpm} BPM`;
+      deckCoverImg.src = track.coverUrl;
+      durationLabel.textContent = track.durationText;
+      deckTrackSelect.value = currentTrackIndex;
+      seekSlider.value = 0;
+      currentTimeLabel.textContent = "0:00";
+      synthProgressSec = 0;
+
+      // Update active card highlight in Sonic Archive
+      document.querySelectorAll(".archive-track-card").forEach((card, idx) => {
+        if (idx === currentTrackIndex) {
+          card.classList.add("border-cyanGlow", "bg-panelLight");
+          card.classList.remove("border-slate-800");
+        } else {
+          card.classList.remove("border-cyanGlow", "bg-panelLight");
+          card.classList.add("border-slate-800");
+        }
+      });
+
+      stopSynthPreview();
+      r2Audio.pause();
+
+      if (track.r2AudioUrl && track.r2AudioUrl.trim() !== "") {
+        usingSynthFallback = false;
+        audioModeBadge.textContent = "R2 MASTER STREAM";
+        audioModeBadge.className = "px-1.5 py-0.5 bg-emerald-500/20 border border-emerald-400 font-mono text-[9px] text-emerald-300 uppercase";
+        r2Audio.src = track.r2AudioUrl;
+        if (autoPlay) playAudio();
+      } else {
+        usingSynthFallback = true;
+        audioModeBadge.textContent = "SYNTH PREVIEW";
+        audioModeBadge.className = "px-1.5 py-0.5 bg-cyanGlow/15 border border-cyanGlow/40 font-mono text-[9px] text-cyanGlow uppercase";
+        if (autoPlay) playAudio();
+      }
+    }
+
+    function playAudio() {
+      isPlaying = true;
+      playPauseBtn.textContent = "❚❚";
+      topPlayIcon.textContent = "❚❚";
+      const track = R2_CONFIG.tracks[currentTrackIndex];
+
+      if (usingSynthFallback) {
+        startSynthPreview(track.synthNote);
+      } else {
+        r2Audio.play().catch(() => {
+          // Fallback to synth preview if R2 URL fails or isn't reachable yet
+          usingSynthFallback = true;
+          startSynthPreview(track.synthNote);
+        });
+      }
+    }
+
+    function pauseAudio() {
+      isPlaying = false;
+      playPauseBtn.textContent = "▶";
+      topPlayIcon.textContent = "▶";
+      stopSynthPreview();
+      r2Audio.pause();
+    }
+
+    playPauseBtn.addEventListener("click", () => (isPlaying ? pauseAudio() : playAudio()));
+    document.getElementById("heroPlayBtn").addEventListener("click", () => {
+      if (!isPlaying) playAudio();
+    });
+    document.getElementById("topPlayQuickBtn").addEventListener("click", () => {
+      isPlaying ? pauseAudio() : playAudio();
+    });
+
+    prevTrackBtn.addEventListener("click", () => loadTrack(currentTrackIndex - 1, true));
+    nextTrackBtn.addEventListener("click", () => loadTrack(currentTrackIndex + 1, true));
+
+    deckTrackSelect.addEventListener("change", (e) => {
+      loadTrack(parseInt(e.target.value, 10), true);
+    });
+
+    volumeSlider.addEventListener("input", (e) => {
+      const vol = parseFloat(e.target.value);
+      r2Audio.volume = vol;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime(vol * 0.22, audioCtx.currentTime);
+      }
+    });
+
+    seekSlider.addEventListener("input", (e) => {
+      const pct = parseFloat(e.target.value) / 100;
+      if (!usingSynthFallback && r2Audio.duration) {
+        r2Audio.currentTime = pct * r2Audio.duration;
+      } else {
+        synthProgressSec = Math.floor(pct * 180);
+      }
+    });
+
+    r2Audio.addEventListener("timeupdate", () => {
+      if (!usingSynthFallback && r2Audio.duration) {
+        seekSlider.value = (r2Audio.currentTime / r2Audio.duration) * 100;
+        const mins = Math.floor(r2Audio.currentTime / 60);
+        const secs = String(Math.floor(r2Audio.currentTime % 60)).padStart(2, "0");
+        currentTimeLabel.textContent = `${mins}:${secs}`;
+      }
+    });
+
+    r2Audio.addEventListener("ended", () => loadTrack(currentTrackIndex + 1, true));
+
+    // Mini Visualizer Equalizer Canvas
+    const visCanvas = document.getElementById("visualizerCanvas");
+    const visCtx = visCanvas.getContext("2d");
+    visCanvas.width = 80;
+    visCanvas.height = 36;
+
+    function drawVisualizer() {
+      visCtx.clearRect(0, 0, visCanvas.width, visCanvas.height);
+      const bars = 12;
+      const barWidth = visCanvas.width / bars - 2;
+      const t = Date.now() * 0.008;
+
+      for (let i = 0; i < bars; i++) {
+        const amp = isPlaying
+          ? (Math.sin(t + i * 0.7) * 0.5 + 0.5) * 0.75 + Math.random() * 0.25
+          : 0.12;
+        const h = Math.max(3, amp * (visCanvas.height - 4));
+        visCtx.fillStyle = i % 3 === 0 ? "#ff2a85" : "#00f0ff";
+        visCtx.fillRect(i * (barWidth + 2), visCanvas.height - h, barWidth, h);
+      }
+      requestAnimationFrame(drawVisualizer);
+    }
+    drawVisualizer();
+
+    // Populate Sonic Archive Cards & Deck Selector
+    function renderSonicArchive() {
+      const container = document.getElementById("trackListContainer");
+      container.innerHTML = "";
+      deckTrackSelect.innerHTML = "";
+
+      R2_CONFIG.tracks.forEach((track, idx) => {
+        // Dropdown option
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `0${idx + 1}. ${track.title}`;
+        deckTrackSelect.appendChild(opt);
+
+        // Archive Card
+        const card = document.createElement("div");
+        card.className = "archive-track-card group p-4 bg-panel border border-slate-800 hover:border-cyanGlow/70 transition-all cursor-pointer flex items-center justify-between gap-4";
+        card.innerHTML = `
+          <div class="flex items-center gap-4 min-w-0">
+            <button class="w-10 h-10 bg-obsidian border border-cyanGlow/40 group-hover:bg-cyanGlow group-hover:text-obsidian text-cyanGlow font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 transition-colors">
+              ▶
+            </button>
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] text-amberStar uppercase tracking-wider">${track.album} // ${track.bpm} BPM</div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-cyanGlow truncate transition-colors">
+                ${track.title}
+              </h3>
+              <div class="font-mono text-xs text-slate-400 truncate">${track.genre}</div>
+            </div>
+          </div>
+          <div class="font-mono text-xs text-slate-400 flex-shrink-0">${track.durationText}</div>
+        `;
+        card.addEventListener("click", () => loadTrack(idx, true));
+        container.appendChild(card);
+      });
+    }
+
+    renderSonicArchive();
+    loadTrack(0, false);
+
+    /**
+     * ============================================================================
+     * 5. LIVE LAB BULLETINS & VIEWER NOTIFICATION SYSTEM
+     * ============================================================================
+     */
+    const defaultBulletins = [
+      {
+        id: "bul-1",
+        tag: "LAB LOG",
+        date: "ACTIVE // IN THE LAB",
+        title: "Continuance — Production Underway",
+        body: "Locked in the studio sculpting the next chapter: Continuance. Blending emotive live violin, piano motifs, and driving progressive trance. Preview Track 07 ('The Ones Who Stay') right in the deck.",
+      },
+      {
+        id: "bul-2",
+        tag: "RELEASE",
+        date: "12-TRACK SPACE OPERA",
+        title: "Stellar Frontier & 4-Part Visualizer",
+        body: "Journey across four cinematic phases from 'Escape Velocity' to 'Cosmic Dawn'. Watch the multi-part visualizer series for 'Shifting Constellations' on @TheBr0kenSt4r YouTube.",
+      },
+      {
+        id: "bul-3",
+        tag: "TRANSMISSION",
+        date: "LOSSLESS STOREFRONT",
+        title: "Aurora & Full Masters Live on Ko-fi",
+        body: "Grab 16-bit/44.1kHz lossless FLAC albums, 3000x3000px cover artwork, and full lyric booklets directly from my Ko-fi Shop to support independent sci-fi music.",
+      },
+    ];
+
+    function getBulletins() {
+      try {
+        const saved = localStorage.getItem("tbs_bulletins_v1");
+        return saved ? JSON.parse(saved) : defaultBulletins;
+      } catch {
+        return defaultBulletins;
+      }
+    }
+
+    function renderBulletins() {
+      const feed = document.getElementById("bulletinsFeed");
+      const items = getBulletins();
+      feed.innerHTML = "";
+
+      items.forEach((item) => {
+        const badgeColor =
+          item.tag === "RELEASE"
+            ? "text-cyanGlow border-cyanGlow/40 bg-cyanGlow/10"
+            : item.tag === "LAB LOG"
+            ? "text-magentaGlow border-magentaGlow/40 bg-magentaGlow/10"
+            : "text-amberStar border-amberStar/40 bg-amberStar/10";
+
+        const card = document.createElement("article");
+        card.className = "bg-panel border border-slate-800 hover:border-cyanGlow/40 p-6 chamfer-card flex flex-col justify-between transition-all scanline-box";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3 font-mono text-[10px]">
+              <span class="px-2 py-0.5 border ${badgeColor} uppercase tracking-wider">${item.tag}</span>
+              <span class="text-slate-500">${item.date}</span>
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-2.5">${item.title}</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">${item.body}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between font-mono text-[11px] text-slate-500">
+            <span>@THEBR0KENST4R</span>
+            <span class="text-cyanGlow">VERIFIED LOG</span>
+          </div>
+        `;
+        feed.appendChild(card);
+      });
+    }
+
+    const composer = document.getElementById("bulletinComposer");
+    document.getElementById("togglePostModalBtn").addEventListener("click", () => {
+      composer.classList.toggle("hidden");
+    });
+    document.getElementById("closeComposerBtn").addEventListener("click", () => {
+      composer.classList.add("hidden");
+    });
+
+    document.getElementById("bulletinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("postTitleInput").value.trim();
+      const tag = document.getElementById("postTagInput").value;
+      const body = document.getElementById("postBodyInput").value.trim();
+      if (!title || !body) return;
+
+      const current = getBulletins();
+      const nowStr = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+      current.unshift({
+        id: "bul-" + Date.now(),
+        tag,
+        date: nowStr,
+        title,
+        body,
+      });
+
+      try {
+        localStorage.setItem("tbs_bulletins_v1", JSON.stringify(current));
+      } catch {}
+
+      e.target.reset();
+      composer.classList.add("hidden");
+      renderBulletins();
+    });
+
+    renderBulletins();
+
+    /**
+     * ============================================================================
+     * 6. FILTERABLE MULTIMEDIA GALLERY & YOUTUBE LIGHTBOX
+     * ============================================================================
+     */
+    const videoModal = document.getElementById("videoModal");
+    const videoModalIframe = document.getElementById("videoModalIframe");
+    const videoModalTitle = document.getElementById("videoModalTitle");
+
+    document.getElementById("closeVideoModalBtn").addEventListener("click", () => {
+      videoModal.classList.add("hidden");
+      videoModal.classList.remove("flex");
+      videoModalIframe.src = "";
+    });
+
+    function renderGallery(filter = "all") {
+      const grid = document.getElementById("mediaGalleryGrid");
+      grid.innerHTML = "";
+
+      const filtered =
+        filter === "all"
+          ? R2_CONFIG.galleryItems
+          : R2_CONFIG.galleryItems.filter((item) => item.type === filter);
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "bg-panel border border-slate-800 hover:border-cyanGlow/60 chamfer-card overflow-hidden flex flex-col justify-between transition-all scanline-box group";
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-video bg-obsidian overflow-hidden border-b border-slate-800">
+              <img src="${item.imageUrl}" alt="${item.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://placehold.co/600x400/070d1c/00f0ff?text=THE+BROKEN+STAR'" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/90 border border-cyanGlow/40 font-mono text-[10px] text-cyanGlow uppercase">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-bold text-base text-white group-hover:text-cyanGlow transition-colors">
+                ${item.title}
+              </h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">${item.subtitle}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button type="button"
+              class="gallery-action-btn w-full py-2.5 bg-obsidian border border-cyanGlow/50 hover:bg-cyanGlow hover:text-obsidian text-cyanGlow font-mono text-xs uppercase tracking-wider chamfer-btn transition-all">
+              ${item.actionLabel}
+            </button>
+          </div>
+        `;
+
+        card.querySelector(".gallery-action-btn").addEventListener("click", () => {
+          if (typeof item.trackIndex === "number") {
+            loadTrack(item.trackIndex, true);
+          } else if (item.youtubeEmbedUrl) {
+            videoModalTitle.textContent = item.title;
+            videoModalIframe.src = item.youtubeEmbedUrl;
+            videoModal.classList.remove("hidden");
+            videoModal.classList.add("flex");
+          } else if (item.externalUrl) {
+            window.open(item.externalUrl, "_blank", "noopener,noreferrer");
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".gallery-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".gallery-filter-btn").forEach((b) => {
+          b.classList.remove("bg-cyanGlow", "text-obsidian", "font-bold");
+          b.classList.add("bg-panel", "border", "border-slate-700", "text-slate-300");
+        });
+        btn.classList.remove("bg-panel", "border", "border-slate-700", "text-slate-300");
+        btn.classList.add("bg-cyanGlow", "text-obsidian", "font-bold");
+        renderGallery(btn.getAttribute("data-filter"));
+      });
+    });
+
+    renderGallery("all");
+
+    /**
+     * ============================================================================
+     * 7. A.E.G.I.S. // BROKEN STAR AI CO-PILOT TERMINAL
+     * ============================================================================
+     */
+    const tabBuiltInAi = document.getElementById("tabBuiltInAi");
+    const tabCustomEmbed = document.getElementById("tabCustomEmbed");
+    const builtInAiView = document.getElementById("builtInAiView");
+    const customEmbedView = document.getElementById("customEmbedView");
+
+    tabBuiltInAi.addEventListener("click", () => {
+      builtInAiView.classList.remove("hidden");
+      customEmbedView.classList.add("hidden");
+      tabBuiltInAi.className = "px-4 py-2 bg-amberStar text-obsidian font-bold chamfer-btn transition-all";
+      tabCustomEmbed.className = "px-4 py-2 bg-panel border border-slate-700 text-slate-300 hover:border-amberStar chamfer-btn transition-all";
+    });
+
+    tabCustomEmbed.addEventListener("click", () => {
+      builtInAiView.classList.add("hidden");
+      customEmbedView.classList.remove("hidden");
+      tabCustomEmbed.className = "px-4 py-2 bg-amberStar text-obsidian font-bold chamfer-btn transition-all";
+      tabBuiltInAi.className = "px-4 py-2 bg-panel border border-slate-700 text-slate-300 hover:border-amberStar chamfer-btn transition-all";
+    });
+
+    const aiChatLog = document.getElementById("aiChatLog");
+    const aiChatForm = document.getElementById("aiChatForm");
+    const aiUserInput = document.getElementById("aiUserInput");
+
+    function getAiResponse(query) {
+      const q = query.toLowerCase();
+      if (q.includes("stellar") || q.includes("frontier") || q.includes("escape") || q.includes("constellation")) {
+        return "STELLAR FRONTIER is a 12-track sci-fi space opera unfolding across 4 phases: Leaving the Ground ('Escape Velocity', 'Shifting Constellations', 'The Lagrange Point'), The Deep Void, The Kinetic Anomalies ('Solar Prominence', 'Event Horizon'), and Transcendence ('Cosmic Dawn').";
+      }
+      if (q.includes("aurora") || q.includes("continuance") || q.includes("stay")) {
+        return "AURORA charts the awakening of an isolated signal from deep-space silence into cosmic starlight. CONTINUANCE is currently in active studio production, anchored by Track 07 ('The Ones Who Stay')—an anthem of resilience and enduring connection.";
+      }
+      if (q.includes("genre") || q.includes("style") || q.includes("sound") || q.includes("physics")) {
+        return "The Broken Star fuses driving progressive/vocal trance arpeggiators with 80s & alt-rock guitars, live classical violin, acoustic piano, and country storytelling grit. Grounded in real astrophysics—orbital mechanics, Lagrange points, and time dilation serve as metaphors for human endurance.";
+      }
+      if (q.includes("buy") || q.includes("flac") || q.includes("shop") || q.includes("ko-fi") || q.includes("support")) {
+        return "You can grab 16-bit/44.1kHz lossless FLAC albums, 320kbps MP3s, 3000x3000px artwork, and digital lyric booklets directly at ko-fi.com/Thebr0kenst4r or join the crew on patreon.com/c/TheBr0kenSt4r.";
+      }
+      return "Signal logged. Explore the Sonic Archive above to preview tracks, check Lab Bulletins for studio updates, or visit linktr.ee/Thebr0kenst4r to connect across Spotify, Apple Music, YouTube, Audius, and Ko-fi.";
+    }
+
+    function appendAiMessage(sender, text, isUser = false) {
+      const row = document.createElement("div");
+      row.className = isUser ? "text-slate-200" : "text-cyanGlow";
+      row.innerHTML = `<span class="${isUser ? "text-magentaGlow" : "text-amberStar"}">[${sender}]:</span> ${text}`;
+      aiChatLog.appendChild(row);
+      aiChatLog.scrollTop = aiChatLog.scrollHeight;
+    }
+
+    aiChatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = aiUserInput.value.trim();
+      if (!val) return;
+      appendAiMessage("VISITOR", val, true);
+      aiUserInput.value = "";
+      setTimeout(() => {
+        appendAiMessage("A.E.G.I.S. CORE", getAiResponse(val), false);
+      }, 280);
+    });
+
+    document.querySelectorAll(".ai-quick-prompt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const prompt = btn.getAttribute("data-prompt");
+        appendAiMessage("VISITOR", prompt, true);
+        setTimeout(() => {
+          appendAiMessage("A.E.G.I.S. CORE", getAiResponse(prompt), false);
+        }, 240);
+      });
+    });
+
+    /**
+     * ============================================================================
+     * 8. DIRECT COMMS CONTACT FORM HANDLER
+     * ============================================================================
+     */
+    const contactForm = document.getElementById("contactCommsForm");
+    const contactStatusMsg = document.getElementById("contactStatusMsg");
+    const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      contactSubmitBtn.textContent = "TRANSMITTING...";
+      contactSubmitBtn.disabled = true;
+
+      const formData = new FormData(contactForm);
+
+      if (R2_CONFIG.contactFormEndpoint) {
+        try {
+          await fetch(R2_CONFIG.contactFormEndpoint, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" },
+          });
+        } catch {}
+      }
+
+      setTimeout(() => {
+        contactForm.reset();
+        contactSubmitBtn.textContent = "TRANSMIT SIGNAL →";
+        contactSubmitBtn.disabled = false;
+        contactStatusMsg.classList.remove("hidden");
+        setTimeout(() => contactStatusMsg.classList.add("hidden"), 6000);
+      }, 500);
+    });
+  </script>
+</body>
+</html>
