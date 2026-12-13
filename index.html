@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE BROKEN STAR // @Thebr0kenst4r — Cyber-Frontier Sonic Lab</title>
-  <meta name="description" content="Official cyber-frontier hub for The Broken Star (@Thebr0kenst4r). Progressive trance, 80s rock, classical strings, and country storytelling grit." />
+  <meta name="description" content="The Broken Star (@Thebr0kenst4r) — story-driven space opera: vocal trance, synthwave, techno and heavy electronic music by a physicist, violinist and vocalist. Aurora, Stellar Frontier, Astra Nova, Quasar Heart." />
+  <meta name="keywords" content="The Broken Star, Thebr0kenst4r, vocal trance, synthwave, space opera, electronic music, Aurora, Stellar Frontier, Quasar Heart, Cosmic Anomalies" />
+  <link rel="canonical" href="https://thebr0kenst4r.github.io/TheBrokenStar/" />
+  <meta property="og:type" content="website" /><meta property="og:title" content="The Broken Star — Space Opera / Vocal Trance" />
+  <meta property="og:description" content="Story-driven space opera by The Broken Star. Listen, join the Discord crew, support on Ko-fi or Patreon." />
+  <meta property="og:url" content="https://thebr0kenst4r.github.io/TheBrokenStar/" />
+  <meta name="twitter:card" content="summary" /><meta name="theme-color" content="#070a14" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"The Broken Star","alternateName":"Thebr0kenst4r","url":"https://thebr0kenst4r.github.io/TheBrokenStar/","genre":["Vocal Trance","Synthwave","Electronic"],"sameAs":["https://linktr.ee/Thebr0kenst4r","https://ko-fi.com/thebr0kenst4r","https://www.patreon.com/cw/TheBr0kenSt4r","https://discord.gg/prjvW7ngtr","https://www.instagram.com/thebr0kenst4r/","https://www.youtube.com/@thebr0kenst4r","https://open.spotify.com/artist/34urlX6b7aSCfZZXEQLPv8"]}</script>
 
   <!-- Google Fonts: Orbitron (Telemetry/Headers), Space Grotesk (Body), JetBrains Mono (Coordinates/Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -325,6 +332,7 @@
       <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mb-3">EXTERNAL NODES</div>
       <div class="grid grid-cols-2 gap-2 font-mono text-xs">
         <a href="https://linktr.ee/Thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-cyanGlow text-center text-cyanGlow transition-colors">LINKTREE</a>
+        <a href="https://discord.gg/prjvW7ngtr" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-cyanGlow text-center text-cyanGlow transition-colors">DISCORD</a>
         <a href="https://ko-fi.com/Thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-magentaGlow text-center text-magentaGlow transition-colors">KO-FI SHOP</a>
         <a href="https://www.youtube.com/@thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-white text-center text-slate-300 transition-colors">YOUTUBE</a>
         <a href="https://x.com/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-obsidian border border-slate-700 hover:border-white text-center text-slate-300 transition-colors">X / TWITTER</a>
@@ -407,10 +415,10 @@
             <!-- Avatar / Featured Visual Frame -->
             <div class="relative aspect-square w-full bg-obsidian border border-slate-800 overflow-hidden flex items-center justify-center">
               <img id="heroAvatarImg"
-                src="https://placehold.co/800x800/070a14/00f0ff?text=THE+BROKEN+STAR%0A%40Thebr0kenst4r"
+                src="https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg"
                 alt="The Broken Star Cyber-Frontier Artwork"
                 class="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
-                onerror="this.src='https://placehold.co/800x800/070a14/00f0ff?text=THE+BROKEN+STAR'" />
+                onerror="this.src='https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg" />
               
               <!-- Overlay HUD Reticle -->
               <div class="absolute inset-0 pointer-events-none border border-cyanGlow/20 m-3 flex flex-col justify-between p-3">
@@ -483,7 +491,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="sm:col-span-2">
               <label class="block font-mono text-xs text-slate-400 mb-1">HEADLINE</label>
-              <input type="text" id="postTitleInput" required placeholder="e.g., Continuance Track 07 Mix Finalized!"
+              <input type="text" id="postTitleInput" required placeholder="e.g., New transmission"
                 class="w-full px-3.5 py-2.5 bg-obsidian border border-slate-700 focus:border-cyanGlow text-white text-sm outline-none" />
             </div>
             <div>
@@ -610,7 +618,7 @@
 
           <!-- Input Bar -->
           <form id="aiChatForm" class="flex gap-2">
-            <input type="text" id="aiUserInput" placeholder="Enter transmission query (e.g. 'What inspired Escape Velocity?')..."
+            <input aria-label="Ask the terminal" type="text" id="aiUserInput" placeholder="Enter transmission query (e.g. 'What inspired Escape Velocity?')..."
               class="flex-1 px-4 py-3 bg-obsidian border border-slate-700 focus:border-amberStar text-white font-mono text-xs sm:text-sm outline-none" />
             <button type="submit"
               class="px-5 py-3 bg-amberStar text-obsidian font-display font-bold text-xs uppercase tracking-wider chamfer-btn hover:bg-white transition-colors">
@@ -628,7 +636,7 @@
             </div>
             <h3 class="font-display font-bold text-base text-white uppercase tracking-wider">EXTERNAL AI WIDGET DOCKING BAY</h3>
             <p class="font-mono text-xs text-slate-400 max-w-lg mt-2 leading-relaxed">
-              Ready for your custom AI chatbot iframe (Chatbase, Botpress, HuggingFace Space, Poe, or custom Cloudflare Worker AI UI). Paste your embed URL into <code class="text-cyanGlow">R2_CONFIG.aiEmbedUrl</code> in the script section to mount it live here.
+              Coming soon.
             </p>
           </div>
         </div>
@@ -710,7 +718,7 @@
                 class="p-3.5 bg-obsidian border border-magentaGlow/60 hover:bg-magentaGlow hover:text-obsidian text-white transition-all text-center font-bold">
                 ☕ KO-FI SHOP
               </a>
-              <a href="https://www.patreon.com/c/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.patreon.com/cw/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer"
                 class="p-3.5 bg-obsidian border border-amberStar/60 hover:bg-amberStar hover:text-obsidian text-white transition-all text-center font-bold">
                 ★ PATREON CREW
               </a>
@@ -728,22 +736,24 @@
               <a href="https://open.spotify.com/artist/34urlX6b7aSCfZZXEQLPv8" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-emerald-400 text-slate-300 hover:text-emerald-400 transition-colors">SPOTIFY ↗</a>
               <a href="https://music.apple.com/us/artist/the-broken-star/6807381963" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-pink-400 text-slate-300 hover:text-pink-400 transition-colors">APPLE MUSIC ↗</a>
               <a href="https://www.youtube.com/@thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-red-500 text-slate-300 hover:text-red-400 transition-colors">YOUTUBE ↗</a>
-              <a href="https://audius.co/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-purple-400 text-slate-300 hover:text-purple-400 transition-colors">AUDIUS ↗</a>
+              <a href="https://audius.co/TheBrokenStar" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-purple-400 text-slate-300 hover:text-purple-400 transition-colors">AUDIUS ↗</a>
               <a href="https://soundcloud.com/thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-orange-400 text-slate-300 hover:text-orange-400 transition-colors">SOUNDCLOUD ↗</a>
               <a href="https://www.amazon.com/music/player/artists/B0HHFV93XL/the-broken-star" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-cyanGlow text-slate-300 hover:text-cyanGlow transition-colors">AMAZON MUSIC ↗</a>
               <a href="https://x.com/TheBr0kenSt4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-white text-slate-300 hover:text-white transition-colors">X (TWITTER) ↗</a>
               <a href="https://www.instagram.com/thebr0kenst4r/" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-magentaGlow text-slate-300 hover:text-magentaGlow transition-colors">INSTAGRAM ↗</a>
               <a href="https://www.tiktok.com/@thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-cyanGlow text-slate-300 hover:text-cyanGlow transition-colors">TIKTOK ↗</a>
-              <a href="https://m.facebook.com/TheBr0kenSt4r/" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-blue-400 text-slate-300 hover:text-blue-400 transition-colors">FACEBOOK ↗</a>
+              <a href="https://www.facebook.com/TheBr0kenSt4r/" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-blue-400 text-slate-300 hover:text-blue-400 transition-colors">FACEBOOK ↗</a>
               <a href="https://slaps.com/TheBrokenStar" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-amberStar text-slate-300 hover:text-amberStar transition-colors">SLAPS ↗</a>
               <a href="https://github.com/thebr0kenst4r" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-white text-slate-300 hover:text-white transition-colors">GITHUB ↗</a>
+              <a href="https://discord.gg/prjvW7ngtr" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 bg-obsidian border border-slate-800 hover:border-cyanGlow text-slate-300 hover:text-cyanGlow transition-colors">DISCORD ↗</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-  </main>
+  <section id="credits" class="relative mt-10 border border-slate-800 bg-panel/60 p-6"><h2 class="font-display font-bold text-2xl text-white">How she makes the music</h2><p class="text-slate-300 mt-3">The Broken Star writes the stories and lyrics, decides tempo, rhythm, feel, chord progression and primary instruments, and performs with her voice, Cremona violin and Yamaha keyboard. She commands and edits a vocal model of her own voice until it sings her words her way. AI DAW tools (Suno/Mureka) clean up errors, fill small instrumentation and background sounds, and render the mix — part of the audio is AI-assisted; lyrics and music are hers. Publisher: Broken Star Music.</p><p class="text-slate-300 mt-2">Members: gated downloads via <a class="text-cyanGlow underline" href="https://mz-discord-downloads.aerith.workers.dev/" target="_blank" rel="noopener noreferrer">the Discord download portal</a> (Signal / Transmission / Crew roles).</p><p class="text-slate-400 mt-2">Albums: Aurora · Stellar Frontier · Stellar Frontier: Astra Nova · Quasar Heart (from Cosmic Anomalies). Continuance and Beyond The Lab, Vol. 1 are in development.</p></section>
+</main>
 
   <!-- ==========================================================================
        PERSISTENT FLOATING TELEMETRY AUDIO DECK (BOTTOM BAR)
@@ -754,7 +764,7 @@
       <!-- Track Info + Visualizer -->
       <div class="flex items-center gap-3 w-full md:w-1/3">
         <div class="w-11 h-11 bg-panel border border-cyanGlow/50 flex-shrink-0 overflow-hidden relative">
-          <img id="deckCoverImg" src="https://placehold.co/120x120/0a0d16/00f0ff?text=TBS" alt="Track Art" class="w-full h-full object-cover" />
+          <img id="deckCoverImg" src="https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg" alt="Track Art" class="w-full h-full object-cover" />
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
@@ -838,137 +848,50 @@
      */
     const R2_CONFIG = {
       // Optional: Paste your R2 hero avatar image URL here
-      heroAvatarUrl: "",
+      heroAvatarUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg",
 
-      // Optional: Paste your Formspree or Web3Forms endpoint URL for the contact form
-      // Example: "https://formspree.io/f/your_form_id"
-      contactFormEndpoint: "",
+      // Formspree account confirmed (thebr0kenst4r@gmail.com). Create a NEW separate form in Formspree dashboard for this page, paste its https://formspree.io/f/<id> here. Existing form left untouched.
+      contactFormEndpoint: "https://formspree.io/f/maejojzr",
 
       // Optional: Paste your external AI Chatbot iframe URL (Chatbase, Botpress, Poe, etc.)
-      aiEmbedUrl: "https://aegis-cpu.streamlit.app/?embed_options=dark_theme",
+      aiEmbedUrl: "",
 
       // Master Audio Catalog (Swap in your R2 .mp3 / .flac links in `r2AudioUrl`)
       tracks: [
-        {
-          id: "track-1",
-          title: "Shifting Constellations (The Neon Void)",
-          album: "Stellar Frontier // Track 02",
-          bpm: 136,
-          durationText: "4:18",
-          genre: "Symphonic Synthwave / Trance",
-          r2AudioUrl: "https://brokenstar.aerith.workers.dec/Stellar%20Frontier/The%20Broken%20Star%20Fan%20Hub.html", // <-- Paste R2 MP3/FLAC URL here
-          coverUrl: "https://placehold.co/400x400/070b19/00f0ff?text=SHIFTING%0ACONSTELLATIONS",
-          synthNote: 220.0, // A3 root frequency for built-in preview
-        },
-        {
-          id: "track-2",
-          title: "Tokyo Odyssey",
-          album: "Single // Cyber-Frontier",
-          bpm: 138,
-          durationText: "4:45",
-          genre: "80s Rock / Vocal Trance / Koto",
-          r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EBefore%20the%20Lab/Cosmos/02%20-%20Tokyo%20Odyssey%20(Radio%20Mix).mp3", // <-- Paste R2 MP3/FLAC URL here
-          coverUrl: "https://placehold.co/400x400/140718/ff2a85?text=TOKYO%0AODYSSEY",
-          synthNote: 246.94, // B3
-        },
-        {
-          id: "track-3",
-          title: "The Ones Who Stay",
-          album: "Continuance // Track 07",
-          bpm: 134,
-          durationText: "4:12",
-          genre: "Progressive Trance / Classical Violin",
-          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
-          coverUrl: "https://placehold.co/400x400/161007/ffb84d?text=THE+ONES%0AWHO+STAY",
-          synthNote: 196.0, // G3
-        },
-        {
-          id: "track-4",
-          title: "Escape Velocity",
-          album: "Stellar Frontier // Track 01",
-          bpm: 140,
-          durationText: "4:30",
-          genre: "Country-Pop Violin / Space Opera",
-          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
-          coverUrl: "https://placehold.co/400x400/071318/00f0ff?text=ESCAPE%0AVELOCITY",
-          synthNote: 164.81, // E3
-        },
-        {
-          id: "track-5",
-          title: "Solar Prominence",
-          album: "Stellar Frontier // Track 07",
-          bpm: 142,
-          durationText: "3:58",
-          genre: "Hard Rock Guitar / High-Octane Trance",
-          r2AudioUrl: "", // <-- Paste R2 MP3/FLAC URL here
-          coverUrl: "https://placehold.co/400x400/1a0812/ff2a85?text=SOLAR%0APROMINENCE",
-          synthNote: 261.63, // C4
-        },
+        { id: "track-1", title: "Quasar Heart (Radio Mix)", album: "Cosmic Anomalies // Track 01", bpm: 138, durationText: "3:56", genre: "Vocal trance / synthwave", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Cosmic%20Anomalies/The%20Broken%20Star%20-%20Quasar%20Heart%20%28Radio%20Mix%29.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg", synthNote: 220.0 },
+        { id: "track-2", title: "Shifting Constellations (The Neon Void)", album: "Stellar Frontier // Track 02", bpm: 103, durationText: "5:39", genre: "Symphonic synthwave", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/02%20-%20Shifting%20Constellations%20%28The%20Neon%20Void%29.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-20269.jpg", synthNote: 220.0 },
+        { id: "track-3", title: "Escape Velocity (Frontier Mix)", album: "Stellar Frontier // Track 01", bpm: 140, durationText: "5:19", genre: "Country-pop violin & piano intro -> driving rock drums & trance pads", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/01%20-%20Escape%20Velocity%20%28Frontier%20Mix%29.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Escape-Velocity-.png", synthNote: 220.0 },
+        { id: "track-4", title: "Solar Prominence", album: "Stellar Frontier // Track 07", bpm: 144, durationText: "5:24", genre: "Hard rock + progressive trance fusion", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/07%20-%20Solar%20Prominence.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Track-Cover---05.png", synthNote: 220.0 },
+        { id: "track-5", title: "Chapter I - Initialization", album: "Aurora // Track 01", bpm: 145, durationText: "4:57", genre: "Progressive trance", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Aurora/Chapter%20I%20-%20Initialization.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-Album.jpg", synthNote: 220.0 },
+        { id: "track-6", title: "Quantum Entanglement", album: "Stellar Frontier // Track 06", bpm: 131, durationText: "5:27", genre: "Progressive trance", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/06%20-%20Quantum%20Entanglement.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Quantum-Entanglement-Thumbnail.jpg", synthNote: 220.0 }
       ],
 
       // Multimedia Gallery Items (Supports R2 images, Audio launchers, and YouTube embeds)
       galleryItems: [
-        {
-          id: "gal-1",
-          type: "music",
-          tag: "ALBUM // 12-TRACK EPIC",
-          title: "Stellar Frontier (Full Space Opera)",
-          subtitle: "4 Cinematic Phases from Escape Velocity to Cosmic Dawn.",
-          imageUrl: "https://placehold.co/600x400/070d1c/00f0ff?text=STELLAR+FRONTIER%0A12-TRACK+EPIC",
-          actionLabel: "PLAY TRACK 02",
-          trackIndex: 0,
-        },
-        {
-          id: "gal-2",
-          type: "video",
-          tag: "YOUTUBE // 4-PART SERIES",
-          title: "Shifting Constellations — Official Visualizer",
-          subtitle: "Deep-space coordinate grids, neon jade arrays, and symphonic synthwave.",
-          imageUrl: "https://placehold.co/600x400/16081a/ff2a85?text=SHIFTING+CONSTELLATIONS%0AVISUALIZER",
-          actionLabel: "OPEN CHANNEL / WATCH",
-          youtubeEmbedUrl: "", // Optional: Paste "https://www.youtube.com/embed/VIDEO_ID"
-          externalUrl: "https://www.youtube.com/@thebr0kenst4r",
-        },
-        {
-          id: "gal-3",
-          type: "music",
-          tag: "UPCOMING // IN THE LAB",
-          title: "Continuance — Track 07: The Ones Who Stay",
-          subtitle: "Emotive classical strings layered over driving progressive trance supersaws.",
-          imageUrl: "https://placehold.co/600x400/191206/ffb84d?text=CONTINUANCE%0ATHE+ONES+WHO+STAY",
-          actionLabel: "PREVIEW SIGNAL",
-          trackIndex: 2,
-        },
-        {
-          id: "gal-4",
-          type: "visual",
-          tag: "R2 VISUAL // CONCEPT ART",
-          title: "Aurora — Signal Awakening Telemetry",
-          subtitle: "High-res 3000x3000 concept artwork from the Aurora expedition.",
-          imageUrl: "https://placehold.co/600x400/06161a/00f0ff?text=AURORA%0ACONCEPT+ARTWORK",
-          actionLabel: "VIEW ON KO-FI SHOP",
-          externalUrl: "https://ko-fi.com/Thebr0kenst4r",
-        },
-        {
-          id: "gal-5",
-          type: "music",
-          tag: "FAN FAVORITE // FUSION",
-          title: "Tokyo Odyssey",
-          subtitle: "80s rock guitars colliding with vocal trance and traditional Asian instrumentation.",
-          imageUrl: "https://placehold.co/600x400/170716/ff2a85?text=TOKYO+ODYSSEY%0ACYBER+FUSION",
-          actionLabel: "LAUNCH TRACK",
-          trackIndex: 1,
-        },
-        {
-          id: "gal-6",
-          type: "video",
-          tag: "YOUTUBE // SONIC LAB",
-          title: "The Broken Star — Official Artist Channel",
-          subtitle: "Full audio wave visualizers, Shorts previews, and behind-the-scenes studio logs.",
-          imageUrl: "https://placehold.co/600x400/0b0f1d/ffb84d?text=%40THEBR0KENST4R%0AYOUTUBE+CHANNEL",
-          actionLabel: "VISIT YOUTUBE ↗",
-          externalUrl: "https://www.youtube.com/@thebr0kenst4r",
-        },
+        { id: "gal-1", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Aurora, Album 2", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-Album-2.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-2", type: "music", tag: "ALBUM // AURORA", title: "Aurora", subtitle: "Chapter I - Initialization and the Aurora album.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-Album.jpg", actionLabel: "PLAY TRACK", trackIndex: 4 },
+        { id: "gal-3", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Chapter XI - Another Voice", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Chapter-XI---Another-Voice.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-4", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Chapter XIII - Aurora", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Chapter-XIII---Aurora.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-5", type: "music", tag: "ALBUM // STELLAR FRONTIER", title: "Stellar Frontier", subtitle: "The Stellar Frontier album.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-20269.jpg", actionLabel: "PLAY TRACK", trackIndex: 1 },
+        { id: "gal-6", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Track Cover - 01", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Track-Cover---01.png", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-7", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Track Cover - 03", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Track-Cover---03.png", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-8", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Track Cover - 05", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Track-Cover---05.png", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-9", type: "music", tag: "TRACK // STELLAR FRONTIER", title: "Quantum Entanglement", subtitle: "From Stellar Frontier.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Quantum-Entanglement-Thumbnail.jpg", actionLabel: "PLAY TRACK", trackIndex: 5 },
+        { id: "gal-10", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Stellar Frontier", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-image-1795916688474.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-11", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Stellar Frontier", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-image-1795916809043.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-12", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Stellar Frontier", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-image-1795916978605.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-13", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Stellar Frontier (Cinematic)", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-Cinematic.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-14", type: "music", tag: "SINGLE // COSMIC ANOMALIES", title: "Quasar Heart", subtitle: "Lead single from Cosmic Anomalies.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg", actionLabel: "PLAY TRACK", trackIndex: 0 },
+        { id: "gal-15", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Cosmos (Remixes)", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Cosmos-Remixes.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-16", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Banner", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/banner.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-17", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Banner 2", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/banner-2.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-18", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "BrokenStar", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/BrokenStar-.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-19", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "BrokenStar 2", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/BrokenStar-2.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-20", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Hallway", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Hallway.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-21", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "in the Lab", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/in-the-Lab.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-22", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Profile 1", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
+        { id: "gal-23", type: "music", tag: "TRACK // STELLAR FRONTIER", title: "Escape Velocity", subtitle: "From Stellar Frontier.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Escape-Velocity-.png", actionLabel: "PLAY TRACK", trackIndex: 2 },
+        { id: "gal-24", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Aurora", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" }
       ],
     };
 
@@ -1379,7 +1302,7 @@
         tag: "LAB LOG",
         date: "ACTIVE // IN THE LAB",
         title: "Continuance — Production Underway",
-        body: "Locked in the studio sculpting the next chapter: Continuance. Blending emotive live violin, piano motifs, and driving progressive trance. Preview Track 07 ('The Ones Who Stay') right in the deck.",
+        body: "Locked in the studio sculpting the next chapter: Continuance. Blending emotive live violin, piano motifs, and driving progressive trance. Continuance is in development and not yet released.",
       },
       {
         id: "bul-2",
@@ -1507,7 +1430,7 @@
             <div class="relative aspect-video bg-obsidian overflow-hidden border-b border-slate-800">
               <img src="${item.imageUrl}" alt="${item.title}"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.src='https://placehold.co/600x400/070d1c/00f0ff?text=THE+BROKEN+STAR'" />
+                onerror="this.src='https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg'" />
               <span class="absolute top-3 left-3 px-2.5 py-1 bg-obsidian/90 border border-cyanGlow/40 font-mono text-[10px] text-cyanGlow uppercase">
                 ${item.tag}
               </span>
@@ -1592,13 +1515,13 @@
         return "STELLAR FRONTIER is a 12-track sci-fi space opera unfolding across 4 phases: Leaving the Ground ('Escape Velocity', 'Shifting Constellations', 'The Lagrange Point'), The Deep Void, The Kinetic Anomalies ('Solar Prominence', 'Event Horizon'), and Transcendence ('Cosmic Dawn').";
       }
       if (q.includes("aurora") || q.includes("continuance") || q.includes("stay")) {
-        return "AURORA charts the awakening of an isolated signal from deep-space silence into cosmic starlight. CONTINUANCE is currently in active studio production, anchored by Track 07 ('The Ones Who Stay')—an anthem of resilience and enduring connection.";
+        return "AURORA charts the awakening of an isolated signal from deep-space silence into cosmic starlight. CONTINUANCE is currently in active studio production, currently in development and not yet released.";
       }
       if (q.includes("genre") || q.includes("style") || q.includes("sound") || q.includes("physics")) {
         return "The Broken Star fuses driving progressive/vocal trance arpeggiators with 80s & alt-rock guitars, live classical violin, acoustic piano, and country storytelling grit. Grounded in real astrophysics—orbital mechanics, Lagrange points, and time dilation serve as metaphors for human endurance.";
       }
       if (q.includes("buy") || q.includes("flac") || q.includes("shop") || q.includes("ko-fi") || q.includes("support")) {
-        return "You can grab 16-bit/44.1kHz lossless FLAC albums, 320kbps MP3s, 3000x3000px artwork, and digital lyric booklets directly at ko-fi.com/Thebr0kenst4r or join the crew on patreon.com/c/TheBr0kenSt4r.";
+        return "You can grab 16-bit/44.1kHz lossless FLAC albums, 320kbps MP3s, 3000x3000px artwork, and digital lyric booklets directly at ko-fi.com/Thebr0kenst4r or join the crew on patreon.com/cw/TheBr0kenSt4r.";
       }
       return "Signal logged. Explore the Sonic Archive above to preview tracks, check Lab Bulletins for studio updates, or visit linktr.ee/Thebr0kenst4r to connect across Spotify, Apple Music, YouTube, Audius, and Ko-fi.";
     }
