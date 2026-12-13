@@ -840,9 +840,9 @@
     /**
      * ============================================================================
      * 1. CLOUDFLARE R2 & EXTERNAL INTEGRATION CONFIGURATION
-     * Replace the empty `r2AudioUrl` or image URLs below with your public R2 bucket
-     * links (e.g., "https://pub-xxxxxxxx.r2.dev/audio/shifting-constellations.mp3").
-     * When `r2AudioUrl` is empty, the built-in Web Audio API Sci-Fi Synth Engine
+     * Audio plays through the mz-site-audio Worker: the page requests a
+     * one-time, short-lived token per play and streams from private storage.
+     * No direct audio file URL appears on this page.
      * automatically generates a live ambient trance preview so the deck always works!
      * ============================================================================
      */
@@ -856,14 +856,14 @@
       // Optional: Paste your external AI Chatbot iframe URL (Chatbase, Botpress, Poe, etc.)
       aiEmbedUrl: "",
 
-      // Master Audio Catalog (Swap in your R2 .mp3 / .flac links in `r2AudioUrl`)
+      // Master Audio Catalog (audioId = mz-site-audio Worker track key)
       tracks: [
-        { id: "track-1", title: "Quasar Heart (Radio Mix)", album: "Cosmic Anomalies // Track 01", bpm: 138, durationText: "3:56", genre: "Vocal trance / synthwave", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Cosmic%20Anomalies/The%20Broken%20Star%20-%20Quasar%20Heart%20%28Radio%20Mix%29.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg", synthNote: 220.0 },
-        { id: "track-2", title: "Shifting Constellations (The Neon Void)", album: "Stellar Frontier // Track 02", bpm: 103, durationText: "5:39", genre: "Symphonic synthwave", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/02%20-%20Shifting%20Constellations%20%28The%20Neon%20Void%29.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-20269.jpg", synthNote: 220.0 },
-        { id: "track-3", title: "Escape Velocity (Frontier Mix)", album: "Stellar Frontier // Track 01", bpm: 140, durationText: "5:19", genre: "Country-pop violin & piano intro -> driving rock drums & trance pads", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/01%20-%20Escape%20Velocity%20%28Frontier%20Mix%29.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Escape-Velocity-.png", synthNote: 220.0 },
-        { id: "track-4", title: "Solar Prominence", album: "Stellar Frontier // Track 07", bpm: 144, durationText: "5:24", genre: "Hard rock + progressive trance fusion", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/07%20-%20Solar%20Prominence.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Track-Cover---05.png", synthNote: 220.0 },
-        { id: "track-5", title: "Chapter I - Initialization", album: "Aurora // Track 01", bpm: 145, durationText: "4:57", genre: "Progressive trance", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Aurora/Chapter%20I%20-%20Initialization.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-Album.jpg", synthNote: 220.0 },
-        { id: "track-6", title: "Quantum Entanglement", album: "Stellar Frontier // Track 06", bpm: 131, durationText: "5:27", genre: "Progressive trance", r2AudioUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/Stellar%20Frontier/06%20-%20Quantum%20Entanglement.mp3", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Quantum-Entanglement-Thumbnail.jpg", synthNote: 220.0 }
+        { id: "track-1", title: "Quasar Heart (Radio Mix)", album: "Cosmic Anomalies // Track 01", bpm: 138, durationText: "3:56", genre: "Vocal trance / synthwave", audioId: "quasar-heart", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg", synthNote: 220.0 },
+        { id: "track-2", title: "Shifting Constellations (The Neon Void)", album: "Stellar Frontier // Track 02", bpm: 103, durationText: "5:39", genre: "Symphonic synthwave", audioId: "shifting-constellations", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Stellar-Frontier-20269.jpg", synthNote: 220.0 },
+        { id: "track-3", title: "Escape Velocity (Frontier Mix)", album: "Stellar Frontier // Track 01", bpm: 140, durationText: "5:19", genre: "Country-pop violin & piano intro -> driving rock drums & trance pads", audioId: "escape-velocity", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Escape-Velocity-.png", synthNote: 220.0 },
+        { id: "track-4", title: "Solar Prominence", album: "Stellar Frontier // Track 07", bpm: 144, durationText: "5:24", genre: "Hard rock + progressive trance fusion", audioId: "solar-prominence", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Track-Cover---05.png", synthNote: 220.0 },
+        { id: "track-5", title: "Chapter I - Initialization", album: "Aurora // Track 01", bpm: 145, durationText: "4:57", genre: "Progressive trance", audioId: "chapter-i", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-Album.jpg", synthNote: 220.0 },
+        { id: "track-6", title: "Quantum Entanglement", album: "Stellar Frontier // Track 06", bpm: 131, durationText: "5:27", genre: "Progressive trance", audioId: "quantum-entanglement", coverUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Quantum-Entanglement-Thumbnail.jpg", synthNote: 220.0 }
       ],
 
       // Multimedia Gallery Items (Supports R2 images, Audio launchers, and YouTube embeds)
@@ -1027,6 +1027,8 @@
      * ============================================================================
      */
     const r2Audio = document.getElementById("r2AudioElement");
+    let secureStreamReady = false;
+    r2Audio.addEventListener("error", () => { secureStreamReady = false; });
     const playPauseBtn = document.getElementById("playPauseBtn");
     const prevTrackBtn = document.getElementById("prevTrackBtn");
     const nextTrackBtn = document.getElementById("nextTrackBtn");
@@ -1145,12 +1147,13 @@
 
       stopSynthPreview();
       r2Audio.pause();
+      r2Audio.removeAttribute("src");
+      secureStreamReady = false;
 
-      if (track.r2AudioUrl && track.r2AudioUrl.trim() !== "") {
+      if (track.audioId) {
         usingSynthFallback = false;
-        audioModeBadge.textContent = "R2 MASTER STREAM";
+        audioModeBadge.textContent = "SECURE STREAM";
         audioModeBadge.className = "px-1.5 py-0.5 bg-emerald-500/20 border border-emerald-400 font-mono text-[9px] text-emerald-300 uppercase";
-        r2Audio.src = track.r2AudioUrl;
         if (autoPlay) playAudio();
       } else {
         usingSynthFallback = true;
@@ -1168,6 +1171,20 @@
 
       if (usingSynthFallback) {
         startSynthPreview(track.synthNote);
+      } else if (!secureStreamReady) {
+        // One-time token per play: ask the Worker, then stream from it.
+        fetch("https://mz-site-audio.aerith.workers.dev/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ track: track.audioId })
+        }).then(r => { if (!r.ok) throw new Error("token"); return r.json(); })
+          .then(d => {
+            if (R2_CONFIG.tracks[currentTrackIndex] !== track) return;
+            r2Audio.src = d.url;
+            secureStreamReady = true;
+            if (isPlaying) r2Audio.play().catch(() => { usingSynthFallback = true; startSynthPreview(track.synthNote); });
+          })
+          .catch(() => { usingSynthFallback = true; startSynthPreview(track.synthNote); });
       } else {
         r2Audio.play().catch(() => {
           // Fallback to synth preview if R2 URL fails or isn't reachable yet
