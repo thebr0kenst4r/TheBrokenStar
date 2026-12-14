@@ -422,7 +422,7 @@
                 src="https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg"
                 alt="The Broken Star Cyber-Frontier Artwork"
                 class="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
-                onerror="this.src='https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg' " />
+                onerror="this.src='https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg'" />
               
               <!-- Overlay HUD Reticle -->
               <div class="absolute inset-0 pointer-events-none border border-cyanGlow/20 m-3 flex flex-col justify-between p-3">
@@ -873,7 +873,7 @@
       contactFormEndpoint: "https://formspree.io/f/maejojzr",
 
       // Optional: Paste your external AI Chatbot iframe URL (Chatbase, Botpress, Poe, etc.)
-      aiEmbedUrl: "[https://tiesto.streamlit.app/?embed_options=dark_theme&embed=true](https://tiesto.streamlit.app/?embed_options=dark_theme&embed=true)",
+      aiEmbedUrl: "https://aurora-music.streamlit.app/?embed_options=dark_theme&embed=true",
 
       // Master Audio Catalog (audioId = mz-site-audio Worker track key)
       tracks: [
@@ -919,8 +919,14 @@
       document.getElementById("heroAvatarImg").src = R2_CONFIG.heroAvatarUrl;
     }
     if (R2_CONFIG.aiEmbedUrl) {
+      const externalOpenUrl = R2_CONFIG.aiEmbedUrl.replace(/([?&])embed=true(&?)/, (_, p1, p2) => (p1 === "?" && p2 ? "?" : p2 ? p1 : ""));
+      document.getElementById("aiIframeWrapper").className = "w-full bg-obsidian border border-amberStar/40 overflow-hidden";
       document.getElementById("aiIframeWrapper").innerHTML = `
-        <iframe src="${R2_CONFIG.aiEmbedUrl}" class="w-full h-[440px] border-0" title="External AI Co-Pilot" allow="microphone; clipboard-write"></iframe>
+        <div class="flex items-center justify-between px-4 py-2 bg-panel border-b border-slate-800 font-mono text-[11px]">
+          <span class="text-amberStar uppercase tracking-wider">LIVE EXTERNAL AI LINK</span>
+          <a href="${externalOpenUrl}" target="_blank" rel="noopener noreferrer" class="text-cyanGlow hover:text-white transition-colors">WAKE / OPEN IN NEW TAB ↗</a>
+        </div>
+        <iframe src="${R2_CONFIG.aiEmbedUrl}" class="w-full h-[540px] border-0 block" title="External AI Co-Pilot" allow="microphone; clipboard-read; clipboard-write" loading="lazy"></iframe>
       `;
     }
 
@@ -1443,10 +1449,22 @@
     const videoModalIframe = document.getElementById("videoModalIframe");
     const videoModalTitle = document.getElementById("videoModalTitle");
 
-    document.getElementById("closeVideoModalBtn").addEventListener("click", () => {
+    function closeVideoModal() {
       videoModal.classList.add("hidden");
       videoModal.classList.remove("flex");
       videoModalIframe.src = "";
+    }
+
+    document.getElementById("closeVideoModalBtn").addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (sideDrawer.classList.contains("open")) closeDrawer();
+        if (!videoModal.classList.contains("hidden")) closeVideoModal();
+      }
     });
 
     function renderGallery(filter = "all") {
@@ -1490,6 +1508,7 @@
           if (typeof item.trackIndex === "number") {
             loadTrack(item.trackIndex, true);
           } else if (item.youtubeEmbedUrl) {
+            if (isPlaying) pauseAudio();
             videoModalTitle.textContent = item.title;
             videoModalIframe.src = item.youtubeEmbedUrl;
             videoModal.classList.remove("hidden");
