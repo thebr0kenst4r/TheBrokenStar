@@ -418,23 +418,28 @@
 
             <!-- Avatar / Featured Visual Frame -->
             <div class="relative aspect-square w-full bg-obsidian border border-slate-800 overflow-hidden flex items-center justify-center">
-              <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover" muted autoplay playsinline preload="auto"
-                poster="https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg"
-                aria-label="Random Broken Star music video sequence, muted. Activate the unmute button for sound."></video>
+              <!-- Layering is explicit inline (not Tailwind-dependent): the avatar
+                   img is a flex item and painted OVER the absolute video, hiding
+                   playback behind a static picture (diagnosed Dec 17, 2026).
+                   img z0 (fallback poster) < video z1 < HUD z2. -->
               <img id="heroAvatarImg"
                 src="https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg"
                 alt="The Broken Star Cyber-Frontier Artwork"
-                class="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;z-index:0"
                 onerror="this.src='https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg'" />
-              
+              <video id="heroVideo" muted autoplay playsinline preload="auto"
+                style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:transparent"
+                poster="https://pub-12445e0672a84d0e8adc5749.r2.dev/%5EData/gallery/Profile-1.jpg"
+                aria-label="Random Broken Star music video sequence, muted. Activate the unmute button for sound."></video>
+
               <!-- Overlay HUD Reticle -->
-              <div class="absolute inset-0 pointer-events-none border border-cyanGlow/20 m-3 flex flex-col justify-between p-3">
+              <div class="absolute inset-0 pointer-events-none border border-cyanGlow/20 m-3 flex flex-col justify-between p-3" style="z-index:2">
                 <div class="flex justify-between font-mono text-[10px] text-cyanGlow/80">
                   <span>[REC ● TELEMETRY]</span>
                   <span>LAGRANGE PT. 01</span>
                 </div>
                 <div class="bg-obsidian/80 backdrop-blur-md border border-magentaGlow/40 p-3 pointer-events-auto">
-                  <div class="font-mono text-[10px] text-magentaGlow uppercase">NOW ROLLING // SECURE VIDEO</div>
+                  <div class="font-mono text-[10px] text-magentaGlow uppercase">NOW ROLLING // SECURE VIDEO · V3</div>
                   <div id="heroVideoTitle" class="font-display font-bold text-sm text-white">MUSIC VIDEO SEQUENCES</div>
                   <div class="flex gap-2 mt-2">
                     <button id="heroVideoUnmuteBtn" type="button" class="px-3 py-1.5 bg-magentaGlow text-obsidian font-mono text-[11px] font-bold uppercase chamfer-btn">🔇 Click to unmute</button>
@@ -1489,8 +1494,10 @@
         {"id": "seq-24", "title": "Solar Prominence", "batch": "solar-new-dec17-scenes1-2"}
       ];
       let current = -1, failures = 0, userMuted = true, loadSeq = 0, errorForLoad = -1;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const saveData = !!(navigator.connection && navigator.connection.saveData);
+      const avatarImg = document.getElementById("heroAvatarImg");
+      // No reduced-motion/data-saver gate: she explicitly asked for muted
+      // rolling autoplay, and in-app WebViews report those flags in ways
+      // that silently left the player on the static poster (Dec 17, 2026).
       function pick() {
         let n;
         do { n = Math.floor(Math.random() * SEQUENCES.length); } while (SEQUENCES.length > 1 && n === current);
@@ -1513,7 +1520,9 @@
           const d = await r.json();
           if (myLoad !== loadSeq) return; // superseded by a newer Next/retry
           vid.muted = userMuted;
+          if (userMuted) vid.setAttribute("muted", ""); else vid.removeAttribute("muted");
           vid.src = d.url;
+          vid.load();
           await vid.play();
         } catch (e) {
           // AbortError = a newer load interrupted this play(); not a failure.
@@ -1536,7 +1545,10 @@
       });
       nextBtn.addEventListener("click", playNext);
       vid.addEventListener("ended", playNext);
-      vid.addEventListener("playing", () => { failures = 0; });
+      vid.addEventListener("playing", () => {
+        failures = 0;
+        if (avatarImg) avatarImg.style.display = "none"; // never cover playback
+      });
       vid.addEventListener("error", () => {
         // One retry per load; play()'s rejection must not double-schedule.
         if (!vid.src || errorForLoad === loadSeq) return;
@@ -1548,14 +1560,7 @@
         if (document.hidden) vid.pause();
         else if (vid.src) vid.play().catch(() => {});
       });
-      if (reduced || saveData) {
-        // Respect reduced-motion / data-saver: poster stays, click starts it.
-        vid.removeAttribute("autoplay");
-        titleEl.textContent = "MUSIC VIDEO SEQUENCES";
-        unmuteBtn.textContent = "▶ Play video with sound";
-      } else {
-        playNext();
-      }
+      playNext();
       syncBtn();
     })();
 
