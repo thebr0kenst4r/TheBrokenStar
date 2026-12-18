@@ -1488,7 +1488,7 @@
         {"id": "seq-23", "title": "The Living Road", "batch": "living-new-dec17-insight"},
         {"id": "seq-24", "title": "Solar Prominence", "batch": "solar-new-dec17-scenes1-2"}
       ];
-      let current = -1, failures = 0, userMuted = true;
+      let current = -1, failures = 0, userMuted = true, loadSeq = 0, errorForLoad = -1;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const saveData = !!(navigator.connection && navigator.connection.saveData);
       function pick() {
@@ -1500,6 +1500,7 @@
         unmuteBtn.textContent = vid.muted ? "🔇 Click to unmute" : "🔊 Sound on — click to mute";
       }
       async function playNext() {
+        const myLoad = ++loadSeq;
         current = pick();
         const seq = SEQUENCES[current];
         titleEl.textContent = seq.title.toUpperCase() + " // " + seq.id.toUpperCase();
@@ -1510,12 +1511,14 @@
           });
           if (!r.ok) throw new Error("token " + r.status);
           const d = await r.json();
+          if (myLoad !== loadSeq) return; // superseded by a newer Next/retry
           vid.muted = userMuted;
           vid.src = d.url;
           await vid.play();
-          failures = 0;
         } catch (e) {
-          if (++failures <= 3) setTimeout(playNext, 1500);
+          // AbortError = a newer load interrupted this play(); not a failure.
+          if (myLoad !== loadSeq || (e && e.name === "AbortError")) return;
+          if (++failures <= 3) setTimeout(() => { if (myLoad === loadSeq) playNext(); }, 1500);
           else { titleEl.textContent = "VIDEO SIGNAL UNAVAILABLE"; unmuteBtn.textContent = "▶ Retry video"; }
         }
         syncBtn();
@@ -1533,7 +1536,14 @@
       });
       nextBtn.addEventListener("click", playNext);
       vid.addEventListener("ended", playNext);
-      vid.addEventListener("error", () => { if (vid.src && ++failures <= 3) setTimeout(playNext, 1200); });
+      vid.addEventListener("playing", () => { failures = 0; });
+      vid.addEventListener("error", () => {
+        // One retry per load; play()'s rejection must not double-schedule.
+        if (!vid.src || errorForLoad === loadSeq) return;
+        errorForLoad = loadSeq;
+        if (++failures <= 3) setTimeout(playNext, 1200);
+        else { titleEl.textContent = "VIDEO SIGNAL UNAVAILABLE"; unmuteBtn.textContent = "▶ Retry video"; }
+      });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) vid.pause();
         else if (vid.src) vid.play().catch(() => {});
