@@ -418,6 +418,9 @@
 
             <!-- Avatar / Featured Visual Frame -->
             <div class="relative aspect-square w-full bg-obsidian border border-slate-800 overflow-hidden flex items-center justify-center">
+              <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover" muted autoplay playsinline loop preload="auto"
+                poster="https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg"
+                aria-label="Random Broken Star music video sequence, muted. Activate the unmute button for sound."></video>
               <img id="heroAvatarImg"
                 src="https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Profile-1.jpg"
                 alt="The Broken Star Cyber-Frontier Artwork"
@@ -430,9 +433,13 @@
                   <span>[REC ● TELEMETRY]</span>
                   <span>LAGRANGE PT. 01</span>
                 </div>
-                <div class="bg-obsidian/80 backdrop-blur-md border border-magentaGlow/40 p-3">
-                  <div class="font-mono text-[10px] text-magentaGlow uppercase">FEATURED SPACE OPERA</div>
-                  <div class="font-display font-bold text-sm text-white">STELLAR FRONTIER (12-TRACK EPIC)</div>
+                <div class="bg-obsidian/80 backdrop-blur-md border border-magentaGlow/40 p-3 pointer-events-auto">
+                  <div class="font-mono text-[10px] text-magentaGlow uppercase">NOW ROLLING // SECURE VIDEO</div>
+                  <div id="heroVideoTitle" class="font-display font-bold text-sm text-white">MUSIC VIDEO SEQUENCES</div>
+                  <div class="flex gap-2 mt-2">
+                    <button id="heroVideoUnmuteBtn" type="button" class="px-3 py-1.5 bg-magentaGlow text-obsidian font-mono text-[11px] font-bold uppercase chamfer-btn">🔇 Click to unmute</button>
+                    <button id="heroVideoNextBtn" type="button" class="px-3 py-1.5 bg-obsidian border border-cyanGlow/60 text-cyanGlow font-mono text-[11px] uppercase chamfer-btn">Next ⏭</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -887,6 +894,7 @@
 
       // Multimedia Gallery Items (Supports R2 images, Audio launchers, and YouTube embeds)
       galleryItems: [
+        { id: "gal-video-1", type: "video", tag: "VIDEO // SECURE STREAM", title: "Music Video Sequences", subtitle: "Random stitched scenes from Solar Prominence, The Living Road and The Ones Who Stay — rolling muted in the hero frame. Click to unmute.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/quasar-heart.jpg", actionLabel: "▶ WATCH + UNMUTE", heroVideo: true },
         { id: "gal-1", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Aurora, Album 2", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-Album-2.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
         { id: "gal-2", type: "music", tag: "ALBUM // AURORA", title: "Aurora", subtitle: "Chapter I - Initialization and the Aurora album.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Aurora-Album.jpg", actionLabel: "PLAY TRACK", trackIndex: 4 },
         { id: "gal-3", type: "visual", tag: "VISUAL // THE BROKEN STAR", title: "Chapter XI - Another Voice", subtitle: "Artwork by The Broken Star.", imageUrl: "https://pub-12445e0672a84d0e8adc5749a99e8415.r2.dev/%5EData/gallery/Chapter-XI---Another-Voice.jpg", actionLabel: "VIEW ON KO-FI SHOP", externalUrl: "https://ko-fi.com/Thebr0kenst4r" },
@@ -1440,6 +1448,107 @@
 
     renderBulletins();
 
+
+    /**
+     * ============================================================================
+     * 5B. HERO SECURE VIDEO — random stitched sequences, muted autoplay rolling,
+     * click to unmute in place. One-time token per sequence via mz-site-audio
+     * Worker (private R2, origin-checked); no direct video links in the page.
+     * ============================================================================
+     */
+    (function heroVideoPlayer() {
+      const vid = document.getElementById("heroVideo");
+      const titleEl = document.getElementById("heroVideoTitle");
+      const unmuteBtn = document.getElementById("heroVideoUnmuteBtn");
+      const nextBtn = document.getElementById("heroVideoNextBtn");
+      if (!vid) return;
+      const SEQUENCES = [
+        {"id": "seq-01", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-02", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-03", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-04", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-05", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-06", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-07", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-08", "title": "Solar Prominence", "batch": "solar-old-dec14-15-ord101-122"},
+        {"id": "seq-09", "title": "Solar Prominence", "batch": "solar-dec14-sprint-solo"},
+        {"id": "seq-10", "title": "Solar Prominence", "batch": "solar-dec14-sprint-solo"},
+        {"id": "seq-11", "title": "Solar Prominence", "batch": "solar-dec14-sprint-solo"},
+        {"id": "seq-12", "title": "The Living Road", "batch": "living-old-dec14-sprint"},
+        {"id": "seq-13", "title": "The Living Road", "batch": "living-old-dec14-sprint"},
+        {"id": "seq-14", "title": "The Living Road", "batch": "living-old-dec14-sprint"},
+        {"id": "seq-15", "title": "The Living Road", "batch": "living-old-dec14-sprint"},
+        {"id": "seq-16", "title": "The Living Road", "batch": "living-dec14-lyric-true-pilot"},
+        {"id": "seq-17", "title": "The Living Road", "batch": "living-dec14-lyric-true-pilot"},
+        {"id": "seq-18", "title": "The Living Road", "batch": "living-dec14-lyric-true-pilot"},
+        {"id": "seq-19", "title": "The Ones Who Stay", "batch": "ones-who-stay-dec13"},
+        {"id": "seq-20", "title": "The Ones Who Stay", "batch": "ones-who-stay-dec13"},
+        {"id": "seq-21", "title": "The Ones Who Stay", "batch": "ones-who-stay-dec13"},
+        {"id": "seq-22", "title": "The Ones Who Stay", "batch": "ones-who-stay-dec13"},
+        {"id": "seq-23", "title": "The Living Road", "batch": "living-new-dec17-insight"},
+        {"id": "seq-24", "title": "Solar Prominence", "batch": "solar-new-dec17-scenes1-2"}
+      ];
+      let current = -1, failures = 0, userMuted = true;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const saveData = !!(navigator.connection && navigator.connection.saveData);
+      function pick() {
+        let n;
+        do { n = Math.floor(Math.random() * SEQUENCES.length); } while (SEQUENCES.length > 1 && n === current);
+        return n;
+      }
+      function syncBtn() {
+        unmuteBtn.textContent = vid.muted ? "🔇 Click to unmute" : "🔊 Sound on — click to mute";
+      }
+      async function playNext() {
+        current = pick();
+        const seq = SEQUENCES[current];
+        titleEl.textContent = seq.title.toUpperCase() + " // " + seq.id.toUpperCase();
+        try {
+          const r = await fetch("https://mz-site-audio.aerith.workers.dev/token", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ video: seq.id })
+          });
+          if (!r.ok) throw new Error("token " + r.status);
+          const d = await r.json();
+          vid.muted = userMuted;
+          vid.src = d.url;
+          await vid.play();
+          failures = 0;
+        } catch (e) {
+          if (++failures <= 3) setTimeout(playNext, 1500);
+          else { titleEl.textContent = "VIDEO SIGNAL UNAVAILABLE"; unmuteBtn.textContent = "▶ Retry video"; }
+        }
+        syncBtn();
+      }
+      window.__heroVideoUnmute = function () {
+        userMuted = false; vid.muted = false;
+        if (!vid.src || vid.paused) { if (!vid.src) playNext(); else vid.play().catch(() => {}); }
+        syncBtn();
+      };
+      unmuteBtn.addEventListener("click", () => {
+        if (!vid.src) { userMuted = false; playNext(); return; }
+        userMuted = !userMuted; vid.muted = userMuted;
+        if (vid.paused) vid.play().catch(() => {});
+        syncBtn();
+      });
+      nextBtn.addEventListener("click", playNext);
+      vid.addEventListener("ended", playNext);
+      vid.addEventListener("error", () => { if (vid.src && ++failures <= 3) setTimeout(playNext, 1200); });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) vid.pause();
+        else if (vid.src) vid.play().catch(() => {});
+      });
+      if (reduced || saveData) {
+        // Respect reduced-motion / data-saver: poster stays, click starts it.
+        vid.removeAttribute("autoplay");
+        titleEl.textContent = "MUSIC VIDEO SEQUENCES";
+        unmuteBtn.textContent = "▶ Play video with sound";
+      } else {
+        playNext();
+      }
+      syncBtn();
+    })();
+
     /**
      * ============================================================================
      * 6. FILTERABLE MULTIMEDIA GALLERY & YOUTUBE LIGHTBOX
@@ -1505,7 +1614,10 @@
         `;
 
         card.querySelector(".gallery-action-btn").addEventListener("click", () => {
-          if (typeof item.trackIndex === "number") {
+          if (item.heroVideo) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window.__heroVideoUnmute) window.__heroVideoUnmute();
+          } else if (typeof item.trackIndex === "number") {
             loadTrack(item.trackIndex, true);
           } else if (item.youtubeEmbedUrl) {
             if (isPlaying) pauseAudio();
