@@ -439,7 +439,7 @@
                   <span>LAGRANGE PT. 01</span>
                 </div>
                 <div class="bg-obsidian/80 backdrop-blur-md border border-magentaGlow/40 p-3 pointer-events-auto">
-                  <div class="font-mono text-[10px] text-magentaGlow uppercase">NOW ROLLING // SECURE VIDEO · V3</div>
+                  <div class="font-mono text-[10px] text-magentaGlow uppercase">NOW ROLLING // SECURE VIDEO · V4</div>
                   <div id="heroVideoTitle" class="font-display font-bold text-sm text-white">MUSIC VIDEO SEQUENCES</div>
                   <div class="flex gap-2 mt-2">
                     <button id="heroVideoUnmuteBtn" type="button" class="px-3 py-1.5 bg-magentaGlow text-obsidian font-mono text-[11px] font-bold uppercase chamfer-btn">🔇 Click to unmute</button>
@@ -1498,10 +1498,54 @@
       // No reduced-motion/data-saver gate: she explicitly asked for muted
       // rolling autoplay, and in-app WebViews report those flags in ways
       // that silently left the player on the static poster (Dec 17, 2026).
+      //
+      // Rotation is a shuffle-bag, NOT independent random picks (Dec 21,
+      // 2026): pure random with only a no-immediate-repeat rule clusters
+      // hard -- half the sequences are Solar Prominence and neighbouring
+      // sequences share 3 of their 4 clips, so a short visit kept showing
+      // what looked like the same ~4 clips circling while most of the 24
+      // never came up. Now every sequence plays exactly once per cycle
+      // before any repeats, same-song/same-batch neighbours are avoided
+      // where the remaining pool allows, and the unshown remainder is
+      // persisted so the cycle continues across visits/reloads instead of
+      // restarting (and re-showing the same few) every time.
+      const ROTATION_KEY = "heroVideoRotationV4";
+      let remaining = [];   // indices not yet shown in this cycle
+      let avoidNext = -1;   // just-failed index: don't re-pick it immediately
+      function saveRotation() {
+        try { localStorage.setItem(ROTATION_KEY, JSON.stringify({ remaining: remaining, current: current })); } catch (e) { /* storage unavailable: rotation still works for this visit */ }
+      }
+      function loadRotation() {
+        try {
+          const d = JSON.parse(localStorage.getItem(ROTATION_KEY) || "null");
+          if (!d || !Array.isArray(d.remaining)) return;
+          if (Number.isInteger(d.current) && d.current >= 0 && d.current < SEQUENCES.length) current = d.current;
+          remaining = [...new Set(d.remaining.filter(i =>
+            Number.isInteger(i) && i >= 0 && i < SEQUENCES.length && i !== current))];
+        } catch (e) { /* corrupted/blocked storage: start a fresh cycle */ }
+      }
       function pick() {
-        let n;
-        do { n = Math.floor(Math.random() * SEQUENCES.length); } while (SEQUENCES.length > 1 && n === current);
-        return n;
+        if (!remaining.length) remaining = SEQUENCES.map((_, i) => i);
+        let pool = remaining.filter(i => i !== current && i !== avoidNext);
+        if (!pool.length) pool = remaining.filter(i => i !== current);
+        if (!pool.length) pool = remaining.slice();
+        const last = current >= 0 ? SEQUENCES[current] : null;
+        if (last) {
+          let p = pool.filter(i => SEQUENCES[i].title !== last.title && SEQUENCES[i].batch !== last.batch);
+          if (!p.length) p = pool.filter(i => SEQUENCES[i].title !== last.title);
+          if (p.length) pool = p;
+        }
+        const idx = pool[Math.floor(Math.random() * pool.length)];
+        remaining = remaining.filter(i => i !== idx);
+        avoidNext = -1;
+        return idx;
+      }
+      // A sequence that fails before/at playback goes back into the pool
+      // so it still gets shown this cycle, just not immediately again.
+      function requeueCurrent() {
+        if (current >= 0 && !remaining.includes(current)) remaining.push(current);
+        avoidNext = current;
+        saveRotation();
       }
       function syncBtn() {
         unmuteBtn.textContent = vid.muted ? "🔇 Click to unmute" : "🔊 Sound on — click to mute";
@@ -1509,8 +1553,10 @@
       async function playNext() {
         const myLoad = ++loadSeq;
         current = pick();
+        saveRotation();
         const seq = SEQUENCES[current];
-        titleEl.textContent = seq.title.toUpperCase() + " // " + seq.id.toUpperCase();
+        titleEl.textContent = seq.title.toUpperCase() + " // " + seq.id.toUpperCase() +
+          " · " + (SEQUENCES.length - remaining.length) + "/" + SEQUENCES.length + " ROTATION";
         try {
           const r = await fetch("https://mz-site-audio.aerith.workers.dev/token", {
             method: "POST", headers: { "Content-Type": "application/json" },
@@ -1527,7 +1573,8 @@
         } catch (e) {
           // AbortError = a newer load interrupted this play(); not a failure.
           if (myLoad !== loadSeq || (e && e.name === "AbortError")) return;
-          if (++failures <= 3) setTimeout(() => { if (myLoad === loadSeq) playNext(); }, 1500);
+          requeueCurrent();
+          if (++failures <= 8) setTimeout(() => { if (myLoad === loadSeq) playNext(); }, 1500);
           else { titleEl.textContent = "VIDEO SIGNAL UNAVAILABLE"; unmuteBtn.textContent = "▶ Retry video"; }
         }
         syncBtn();
@@ -1538,7 +1585,7 @@
         syncBtn();
       };
       unmuteBtn.addEventListener("click", () => {
-        if (!vid.src) { userMuted = false; playNext(); return; }
+        if (!vid.src || failures > 8) { failures = 0; userMuted = false; playNext(); return; }
         userMuted = !userMuted; vid.muted = userMuted;
         if (vid.paused) vid.play().catch(() => {});
         syncBtn();
@@ -1553,13 +1600,15 @@
         // One retry per load; play()'s rejection must not double-schedule.
         if (!vid.src || errorForLoad === loadSeq) return;
         errorForLoad = loadSeq;
-        if (++failures <= 3) setTimeout(playNext, 1200);
+        requeueCurrent();
+        if (++failures <= 8) setTimeout(playNext, 1200);
         else { titleEl.textContent = "VIDEO SIGNAL UNAVAILABLE"; unmuteBtn.textContent = "▶ Retry video"; }
       });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) vid.pause();
         else if (vid.src) vid.play().catch(() => {});
       });
+      loadRotation();
       playNext();
       syncBtn();
     })();
